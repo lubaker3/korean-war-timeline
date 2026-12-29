@@ -1886,10 +1886,10 @@ body.state-splash #splash-bg {
 }
 
 .force-units {
-  font-family: var(--font-serif);
-  font-size: 10.6px;
-  line-height: 1.32;
-  color: #211c15;
+  font-family: var(--font-sans);
+  font-size: 11.4px;
+  line-height: 1.38;
+  color: #1c1812;
 }
 
 /* Media Mode Tabs (Archival Photos | Newsreel Film) */
@@ -2076,21 +2076,21 @@ body.state-splash #splash-bg {
 
 .nb-facts dd {
   margin: 1px 0 0;
-  font-family: var(--font-serif);
-  font-size: 11px;
-  color: #221d16;
-  line-height: 1.3;
+  font-family: var(--font-sans);
+  font-size: 11.4px;
+  color: #1f1b15;
+  line-height: 1.36;
 }
 
 .nb-quote {
   margin-top: auto;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 10.6px;
-  line-height: 1.4;
-  color: #3d3528;
-  border-left: 2px solid var(--stamp-red);
-  padding-left: 7px;
+  font-size: 11.4px;
+  line-height: 1.44;
+  color: #2f281d;
+  border-left: 2.5px solid var(--stamp-red);
+  padding-left: 8px;
 }
 
 .nb-map-header {

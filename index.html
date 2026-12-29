@@ -46,7 +46,7 @@
           <span class="rule"></span>
         </div>
         <p class="splash-lead">
-          Explore three years of rapid offensives, bitter winter retreats, aerial battles, and stalemate across the Korean Peninsula through shifting frontlines, tactical maps, and archival dossiers.
+          Explore the Korean War through an interactive map, real photos, and short newsreel clips. Click any event to learn what happened, who fought, and why it mattered.
         </p>
         <button id="btn-enter" class="btn-enter" type="button" aria-label="Enter the Korean War Timeline Experience">
           <span>Enter</span>
@@ -76,8 +76,8 @@
         <span class="header-rule"></span>
       </div>
       <div class="header-right">
-        <button id="btn-stats" class="btn-archival btn-stats" type="button" title="Coalition Forces &amp; Casualties">
-          <span class="desktop-label">Coalition &amp; Losses</span>
+        <button id="btn-stats" class="btn-archival btn-stats" type="button" title="Countries That Helped &amp; People Lost">
+          <span class="desktop-label">Countries &amp; Losses</span>
           <span class="mobile-label">Losses</span>
         </button>
       </div>
@@ -114,27 +114,27 @@
                     <div id="legend-year-sub" class="legend-year-sub">SEP</div>
                   </td>
                   <td class="legend-swatch-cell"><span class="swatch swatch-un" id="swatch-un"></span></td>
-                  <td class="legend-label">UN / ROK Control</td>
+                  <td class="legend-label">UN &amp; South Korea</td>
                 </tr>
                 <tr>
                   <td class="legend-swatch-cell"><span class="swatch swatch-comm" id="swatch-comm"></span></td>
-                  <td class="legend-label">KPA / PVA Control</td>
+                  <td class="legend-label">North Korea &amp; China</td>
                 </tr>
                 <tr>
                   <td class="legend-swatch-cell"><span class="swatch swatch-neutral" id="swatch-neutral"></span></td>
-                  <td class="legend-label">Neutral / Surrounding</td>
+                  <td class="legend-label">Other Countries</td>
                 </tr>
               </tbody>
             </table>
             <div class="legend-divider"></div>
             <div class="legend-footer-row">
               <span class="legend-medal-mini" aria-hidden="true"></span>
-              <span class="legend-label">Major Campaign Dossier</span>
+              <span class="legend-label">Big Battle or Moment</span>
             </div>
             <label class="legend-toggle" for="toggle-arrows">
               <input type="checkbox" id="toggle-arrows" checked />
               <span class="legend-toggle-track"><span class="legend-toggle-knob"></span></span>
-              <span class="legend-label">Show Offensive Arrows</span>
+              <span class="legend-label">Show Move Arrows</span>
             </label>
           </aside>
         </div>
@@ -146,7 +146,7 @@
           <div id="chart-scroll" class="chart-scroll">
             <div id="chart-canvas" class="chart-canvas"></div>
           </div>
-          <div class="chart-hint">Scroll horizontally &rarr; to trace events from 1945 through the 1953 Armistice &amp; click any bar for its dossier</div>
+          <div class="chart-hint">Scroll sideways &rarr; to see 1945–Today &middot; Click any bar to read its story</div>
         </div>
       </div>
     </article>
@@ -249,9 +249,9 @@
                     </div>
                   </div>
                   <div class="note-meta">
-                    <div class="note-row"><span class="note-k">Location</span><span class="note-v" id="dossier-location"></span></div>
-                    <div class="note-row"><span class="note-k">Command</span><span class="note-v" id="dossier-command"></span></div>
-                    <div class="note-row"><span class="note-k">Outcome</span><span class="note-v" id="dossier-outcome"></span></div>
+                    <div class="note-row"><span class="note-k">Where</span><span class="note-v" id="dossier-location"></span></div>
+                    <div class="note-row"><span class="note-k">Leaders</span><span class="note-v" id="dossier-command"></span></div>
+                    <div class="note-row"><span class="note-k">What Changed</span><span class="note-v" id="dossier-outcome"></span></div>
                   </div>
                   <div class="sig-block">
                     <div class="sig-item">
@@ -265,21 +265,21 @@
                   </div>
                 </div>
                 <div class="parchment-summary">
-                  <div class="col-heading">Battle Summary</div>
+                  <div class="col-heading">What Happened</div>
                   <div id="dossier-prose" class="parchment-prose"></div>
                 </div>
               </div>
 
               <!-- Who Was Involved: Opposing Forces Card -->
               <div class="forces-section">
-                <div class="col-heading">Who Was Involved &mdash; Forces &amp; Units</div>
+                <div class="col-heading">Who Fought Here?</div>
                 <div class="forces-grid">
                   <div class="force-box force-un">
-                    <span class="force-side-label">UN / ROK Coalition</span>
+                    <span class="force-side-label">UN &amp; South Korea</span>
                     <span class="force-units" id="dossier-forces-un"></span>
                   </div>
                   <div class="force-box force-comm">
-                    <span class="force-side-label">KPA / PVA / Allies</span>
+                    <span class="force-side-label">North Korea &amp; China</span>
                     <span class="force-units" id="dossier-forces-comm"></span>
                   </div>
                 </div>
@@ -288,7 +288,7 @@
               <!-- Belligerent Flags Carousel -->
               <div id="dossier-flags-section" class="flags-section">
                 <div class="flags-header">
-                  <span class="col-heading">Belligerent Nations</span>
+                  <span class="col-heading">Countries Involved</span>
                   <div class="flags-pager" id="flags-pager">
                     <button type="button" id="btn-flags-prev" class="flag-page-btn" aria-label="Previous flags">&lsaquo; Prev</button>
                     <button type="button" id="btn-flags-next" class="flag-page-btn" aria-label="Next flags">Next &rsaquo;</button>
@@ -400,8 +400,8 @@
     <div class="dark-dialog dialog-wide">
       <div class="dialog-head">
         <div>
-          <div class="dialog-eyebrow">1950–1953 &middot; HUMAN COST &amp; FORCES</div>
-          <h2 id="stats-title" class="dialog-title">Coalition Forces &amp; Estimated Casualties</h2>
+          <div class="dialog-eyebrow">1950–1953 &middot; HOW MANY WERE LOST</div>
+          <h2 id="stats-title" class="dialog-title">Who Helped &amp; How Many People Died</h2>
         </div>
         <button type="button" class="btn-dialog-close" data-close="stats" aria-label="Close">
           <span>Close</span><span class="close-x">&times;</span>
@@ -419,7 +419,7 @@
     <div class="dark-dialog">
       <div class="dialog-head">
         <div>
-          <div class="dialog-eyebrow">ABOUT THIS INTERACTIVE</div>
+          <div class="dialog-eyebrow">ABOUT THIS MAP</div>
           <h2 id="credits-title" class="dialog-title">Korean War Timeline Experience</h2>
         </div>
         <button type="button" class="btn-dialog-close" data-close="credits" aria-label="Close">
@@ -428,20 +428,20 @@
       </div>
       <div class="dialog-body credits-grid">
         <div class="credit-block">
-          <h3>Design Inspiration</h3>
-          <p>Structured in the archival museum style of the American Battle Monuments Commission&rsquo;s <em>World War II Timeline Experience</em>: a splash gate, discrete phase-filtered theater map, scrollable Gantt timeline chart, and three-part field dossier.</p>
+          <h3>Style &amp; Idea</h3>
+          <p>Inspired by the American Battle Monuments Commission&rsquo;s <em>World War II Timeline Experience</em>, redesigned to help students explore the Korean War clearly.</p>
         </div>
         <div class="credit-block">
-          <h3>Cartography &amp; Rivers</h3>
-          <p>Coastlines and national borders derived from Natural Earth 50m vector data (<code>world-atlas</code>), projected accurately across the Korean Peninsula alongside historic river lines, the 38th Parallel, and the 1953 DMZ.</p>
+          <h3>Maps &amp; Rivers</h3>
+          <p>Shorelines and borders come from Natural Earth map data (<code>world-atlas</code>), showing Korea, China, Russia, Japan, major rivers, the 38th parallel, and the DMZ.</p>
         </div>
         <div class="credit-block">
-          <h3>Historical Sources</h3>
-          <p>Campaign chronologies, dates, and casualty ranges draw from the U.S. Army Center of Military History, Naval History and Heritage Command, United Nations Command, and the American Battle Monuments Commission.</p>
+          <h3>History Sources</h3>
+          <p>Dates, battle stories, and numbers come from the U.S. Army Center of Military History, Naval History and Heritage Command, United Nations Command, and the American Battle Monuments Commission.</p>
         </div>
         <div class="credit-block">
-          <h3>Archival Imagery</h3>
-          <p>Period-style monochrome silver-gelatin and sepia illustrations crafted specifically for this interactive exhibition to evoke mid-century Korean War documentary photography.</p>
+          <h3>Photos &amp; Films</h3>
+          <p>Real historical photos come from public-domain archives like the U.S. National Archives, U.S. Army, Navy, Marine Corps, and Australian War Memorial. Film links open free public-domain newsreels.</p>
         </div>
       </div>
     </div>
@@ -453,21 +453,21 @@
   <div id="help-overlay" class="help-overlay" hidden role="dialog" aria-modal="true" aria-label="Interface help">
     <div class="help-backdrop"></div>
     <div class="help-bubble help-bubble-card">
-      <strong>Event Cards &amp; Medals</strong>
-      <p>Click any floating pin card on the map (or bar in the Chart view) to open its 3-part dossier with notes, photos, coalition flags, and inset map.</p>
+      <strong>Click Any Event Card!</strong>
+      <p>Open a story card to read what happened, see who fought, flip through real photos, and play a short newsreel clip.</p>
       <span class="bubble-tail tail-down"></span>
     </div>
     <div class="help-bubble help-bubble-view">
-      <strong>Map &amp; Chart Toggle</strong>
-      <p>Switch between the geographic theater map and the horizontally scrollable Gantt timeline spanning 1945 through the Post-Armistice era.</p>
+      <strong>Map or Timeline Chart</strong>
+      <p>Switch between the map of Korea and a sideways scrolling timeline from 1945 to today.</p>
       <span class="bubble-tail tail-down-left"></span>
     </div>
     <div class="help-bubble help-bubble-phases">
-      <strong>Filter by Campaign Phase</strong>
-      <p>Step through the dramatic swings of the Korean War&mdash;from the 1950 invasion to Pusan, Inchon, Chosin, stalemate, and the July 1953 Armistice.</p>
+      <strong>Pick a Part of the War</strong>
+      <p>Jump through each chapter&mdash;from the start in 1950 to Inchon, Chosin, the long stalemate, and the 1953 truce.</p>
       <span class="bubble-tail tail-down-center"></span>
     </div>
-    <div class="help-dismiss-hint">Click anywhere or press <strong>Esc</strong> to dismiss help</div>
+    <div class="help-dismiss-hint">Click anywhere or press <strong>Esc</strong> to close help</div>
   </div>
 
   <script src="assets_bundle.js"></script>

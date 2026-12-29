@@ -719,12 +719,12 @@
       title: phase.bannerTitle,
       paragraphs: [
         phase.bannerSub + ".",
-        "Click any floating event card on the theater map or switch to the Chart view to explore each battle, its commanders, coalition nations, archival photos, and public-domain newsreel films."
+        "Click any card on the map or switch to the Chart view to learn about each event, who fought there, and see real photos and short newsreel clips."
       ],
       stats: [
-        { val: phase.shortLabel, lbl: "Selected Phase" },
-        { val: String(DATA.events.filter((e) => e.phases.includes(phase.id)).length), lbl: "Unique Dossiers" },
-        { val: `${DATA.events.length} Total`, lbl: "Across 1945–Present" }
+        { val: phase.shortLabel, lbl: "Chapter" },
+        { val: String(DATA.events.filter((e) => e.phases.includes(phase.id)).length), lbl: "Event Stories" },
+        { val: `${DATA.events.length} Total`, lbl: "From 1945–Today" }
       ]
     };
     document.getElementById("era-eyebrow").textContent = intro.eyebrow;
@@ -739,13 +739,13 @@
   function initStatsModal() {
     const renderRows = (arr, cls) => arr.map((r) => `<div class="casualty-row"><div class="casualty-meta"><span>${r.label}</span><strong>${r.val}</strong></div><div class="casualty-bar-track"><div class="casualty-bar-fill ${cls}" style="width:${r.pct}%"></div></div></div>`).join("");
     document.getElementById("stats-body").innerHTML = `
-      <p>The Korean War involved 21 United Nations member nations supporting the Republic of Korea against the Democratic People&rsquo;s Republic of Korea, the People&rsquo;s Republic of China, and Soviet air-defense support. Historians still debate exact totals across communist and civilian records.</p>
+      <p>The Korean War brought <strong>21 countries</strong> from the United Nations together to help South Korea. On the other side were North Korea, China, and pilots from the Soviet Union. Exact totals are hard to know for sure, so historians use their best estimates.</p>
       <div class="coalition-grid">
-        <div class="data-panel"><h3>UN Command &amp; ROK</h3>${renderRows(DATA.casualties.un, "fill-un")}</div>
-        <div class="data-panel"><h3>KPA, China &amp; USSR</h3>${renderRows(DATA.casualties.comm, "fill-comm")}</div>
+        <div class="data-panel"><h3>UN &amp; South Korea</h3>${renderRows(DATA.casualties.un, "fill-un")}</div>
+        <div class="data-panel"><h3>North Korea, China &amp; USSR</h3>${renderRows(DATA.casualties.comm, "fill-comm")}</div>
       </div>
-      <div class="data-panel" style="margin-top:14px;"><h3>Devastating Civilian Toll</h3>${renderRows(DATA.casualties.civ, "fill-civ")}</div>
-      <div class="stats-note">Source synthesis: U.S. Army Center of Military History, American Battle Monuments Commission (Busan Memorial), and Korean War historiography.</div>
+      <div class="data-panel" style="margin-top:14px;"><h3>Everyday People (Civilians)</h3>${renderRows(DATA.casualties.civ, "fill-civ")}</div>
+      <div class="stats-note">Source note: Numbers come from the U.S. Army Center of Military History, the American Battle Monuments Commission, and Korean War history books.</div>
     `;
   }
 

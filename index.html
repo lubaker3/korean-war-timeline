@@ -46,7 +46,7 @@
           <span class="rule"></span>
         </div>
         <p class="splash-lead">
-          Explore the Korean War through an interactive map, real photos, and short newsreel clips. Click any event to learn what happened, who fought, and why it mattered.
+          Explore the Korean War through an interactive map, real historical photos, and short kid-friendly YouTube videos. Click any event to learn what happened, who fought, and why it mattered.
         </p>
         <button id="btn-enter" class="btn-enter" type="button" aria-label="Enter the Korean War Timeline Experience">
           <span>Enter</span>
@@ -285,16 +285,20 @@
                 </div>
               </div>
 
-              <!-- Belligerent Flags Carousel -->
+              <!-- Belligerent Nations Clearly Grouped by Side -->
               <div id="dossier-flags-section" class="flags-section">
-                <div class="flags-header">
-                  <span class="col-heading">Countries Involved</span>
-                  <div class="flags-pager" id="flags-pager">
-                    <button type="button" id="btn-flags-prev" class="flag-page-btn" aria-label="Previous flags">&lsaquo; Prev</button>
-                    <button type="button" id="btn-flags-next" class="flag-page-btn" aria-label="Next flags">Next &rsaquo;</button>
+                <div class="col-heading">Countries Involved &mdash; Two Sides of the War</div>
+                <div class="sides-split">
+                  <div class="side-panel side-panel-un">
+                    <div class="side-panel-head">UN &amp; South Korea</div>
+                    <div id="dossier-flags-un" class="side-flags-grid"></div>
+                  </div>
+                  <div class="sides-vs" aria-hidden="true">VS</div>
+                  <div class="side-panel side-panel-comm">
+                    <div class="side-panel-head">North Korea &amp; China</div>
+                    <div id="dossier-flags-comm" class="side-flags-grid"></div>
                   </div>
                 </div>
-                <div id="dossier-flags" class="flags-strip"></div>
               </div>
             </div>
             <div class="parchment-torn-bottom" aria-hidden="true">
@@ -440,8 +444,8 @@
           <p>Dates, battle stories, and numbers come from the U.S. Army Center of Military History, Naval History and Heritage Command, United Nations Command, and the American Battle Monuments Commission.</p>
         </div>
         <div class="credit-block">
-          <h3>Photos &amp; Films</h3>
-          <p>Real historical photos come from public-domain archives like the U.S. National Archives, U.S. Army, Navy, Marine Corps, and Australian War Memorial. Film links open free public-domain newsreels.</p>
+          <h3>Photos &amp; Videos</h3>
+          <p>Real historical photos come from public-domain archives like the U.S. National Archives, U.S. Army, Navy, Marine Corps, and Australian War Memorial. Video links open short educational YouTube videos for upper elementary students.</p>
         </div>
       </div>
     </div>
@@ -454,7 +458,7 @@
     <div class="help-backdrop"></div>
     <div class="help-bubble help-bubble-card">
       <strong>Click Any Event Card!</strong>
-      <p>Open a story card to read what happened, see who fought, flip through real photos, and play a short newsreel clip.</p>
+      <p>Open a story card to read what happened, see who fought, flip through real photos, and open a short YouTube video.</p>
       <span class="bubble-tail tail-down"></span>
     </div>
     <div class="help-bubble help-bubble-view">

@@ -6,39 +6,72 @@
    ========================================================================== */
 
 window.KW_DATA = {
-  /* Verified Public-Domain Archival Film Library (NARA / DoD / Internet Archive / Wikimedia) */
-  films: {
-    thisIsKorea: {
-      title: "This Is Korea! (1951 · Archive.org)",
-      url: "https://archive.org/details/gov.ntis.ava18577vnb1"
+  /* Curated Short, Upper-Elementary-Friendly YouTube Videos (oEmbed-verified) */
+  videos: {
+    historyHoppers: {
+      title: "The Korean War Explained for Kids",
+      channel: "History Hoppers · For Kids",
+      url: "https://www.youtube.com/watch?v=qfXQ83Quuw4"
     },
-    winterWar: {
-      title: "Winter War: Inchon, Seoul &amp; Pyongyang (NARA)",
-      url: "https://archive.org/details/gov.archives.arc.2569707"
+    simpleHistory: {
+      title: "The Korean War (1950–53)",
+      channel: "Simple History · Animated",
+      url: "https://www.youtube.com/watch?v=yxaegqvl4aE"
     },
-    secondSeoul: {
-      title: "UN Forces in the Battle of Seoul (Wikimedia)",
-      url: "https://commons.wikimedia.org/wiki/File:UN_forces_during_the_Second_Battle_of_Seoul,_1950.webm"
+    koreanBrief: {
+      title: "History Brief: The Korean Conflict",
+      channel: "Reading Through History · Classroom",
+      url: "https://www.youtube.com/watch?v=3lD-IuPURWM"
     },
-    chosinHungnam: {
-      title: "Chosin to Hungnam: U.S. Marines (Archive.org)",
-      url: "https://archive.org/details/81594-us-navy-with-the-marines-chosin-to-hungnam-vwr"
+    threeMin: {
+      title: "Korean War | 3 Minute History",
+      channel: "Jabzy · Short Overview",
+      url: "https://www.youtube.com/watch?v=n-yRq8ewm_k"
     },
-    turkishBrigade: {
-      title: "Turkish Brigade &amp; U.S. 1st Cav, Dec 1950 (NARA)",
-      url: "https://commons.wikimedia.org/wiki/File:Korean_War_Turkish_Brigade_and_US_1_Cav_Div_Dec_1-2_1950.ogv"
+    sixtySec: {
+      title: "The Korean War Explained in 60 Seconds",
+      channel: "BFBS Creative · 1 Minute",
+      url: "https://www.youtube.com/watch?v=jvxsfK92tPc"
     },
-    chineseEnter: {
-      title: "China Enters the Korean War (NARA)",
-      url: "https://archive.org/details/gov.archives.arc.2569442"
+    whyDivided: {
+      title: "Why Is Korea Divided?",
+      channel: "Outer Side · Easy Explainer",
+      url: "https://www.youtube.com/watch?v=EP0JDYyJXK4"
     },
-    airForceStory: {
-      title: "Air Force Story: Korea's Final Phase (DoD)",
-      url: "https://archive.org/details/gov.dod.dimoc.38550"
+    learnBrightNK: {
+      title: "All about North Korea for Kids",
+      channel: "Learn Bright · Elementary",
+      url: "https://www.youtube.com/watch?v=hqqVUjERjRU"
     },
-    windUp: {
-      title: "Korean Wind-Up: Truce &amp; Prisoners (NARA)",
-      url: "https://archive.org/details/gov.archives.arc.2569505"
+    battleOsan: {
+      title: "Battle of Osan",
+      channel: "Daily Dose Documentary · Short",
+      url: "https://www.youtube.com/watch?v=NB8l7CBF4Uo"
+    },
+    battleInchon: {
+      title: "Battle of Inchon (Inch'ŏn) of the Korean War",
+      channel: "Daily Dose Documentary · Short",
+      url: "https://www.youtube.com/watch?v=rh3cY5D1reM"
+    },
+    inchonLandings: {
+      title: "Inchon Landings of the Korean War",
+      channel: "Pritzker Military Museum · Short",
+      url: "https://www.youtube.com/watch?v=-o7iJWUlheA"
+    },
+    causesChina: {
+      title: "Korean War: Causes, Sides &amp; China",
+      channel: "Daily Dose Documentary · Short",
+      url: "https://www.youtube.com/watch?v=4l_JswCMki0"
+    },
+    airCampaign: {
+      title: "The Forgotten Air Campaign: Korea, 1950",
+      channel: "The History Guy · Short Story",
+      url: "https://www.youtube.com/watch?v=hIsIyUlDeeQ"
+    },
+    memorialWalk: {
+      title: "Korean War Veterans Memorial Walkthrough",
+      channel: "Korean War Veterans Memorial · Tour",
+      url: "https://www.youtube.com/watch?v=dcgtN0iiQ6I"
     }
   },
 
@@ -325,13 +358,8 @@ window.KW_DATA = {
       phases: ["prewar"], side: "diplomacy", major: false, layout: "parchment-left",
       lon: 127.00, lat: 38.00, cardPos: [420, 300],
       gallery: ["kw01"],
-      film: "thisIsKorea",
+      video: "whyDivided",
       photoCaption: "In September 1945, Japanese leaders surrendered in Seoul after World War II ended.",
-      reelBeats: [
-        "August 1945: World War II ends, and Japan gives up control of Korea.",
-        "U.S. and Soviet leaders draw a line across the middle called the 38th parallel.",
-        "By 1948, that line splits Korea into two separate countries."
-      ],
       location: "Seoul &amp; the middle of Korea",
       command: "U.S. &amp; Soviet leaders",
       outcome: "Two separate countries: North &amp; South Korea",
@@ -361,13 +389,8 @@ window.KW_DATA = {
       phases: ["prewar"], side: "comm", major: false, layout: "photo-left",
       lon: 126.56, lat: 37.97, cardPos: [870, 290],
       gallery: ["kw02", "gen_splash"],
-      film: "thisIsKorea",
+      video: "learnBrightNK",
       photoCaption: "A Soviet-built T-34 tank—North Korea received more than 150 of these before the war began.",
-      reelBeats: [
-        "1949: Most American and Soviet soldiers leave Korea.",
-        "Small fights keep breaking out along the border between North and South.",
-        "North Korea gathers tanks and planes, preparing for a big attack."
-      ],
       location: "Border near Kaesong",
       command: "Kim Il-sung &amp; Syngman Rhee",
       outcome: "North Korea prepares to invade",
@@ -400,13 +423,8 @@ window.KW_DATA = {
       streamer: "UN DEFENSIVE 1950",
       lon: 126.978, lat: 37.566, cardPos: [400, 260],
       gallery: ["kw03", "gen_seoul"],
-      film: "thisIsKorea",
+      video: "historyHoppers",
       photoCaption: "Soldiers rushed to stop powerful North Korean tanks rolling south toward Seoul in June 1950.",
-      reelBeats: [
-        "June 25, 1950: Before sunrise, North Korea crosses the border into South Korea.",
-        "South Korean soldiers do not have strong enough weapons to stop the tanks.",
-        "Seoul falls in three days, and the United Nations votes to help South Korea."
-      ],
       location: "From the border to Seoul",
       command: "North &amp; South Korean generals",
       outcome: "Seoul captured; UN joins the fight",
@@ -436,13 +454,8 @@ window.KW_DATA = {
       phases: ["jun1950"], side: "un", major: false, layout: "photo-left",
       lon: 127.07, lat: 37.15, cardPos: [878, 360],
       gallery: ["kw04"],
-      film: "thisIsKorea",
+      video: "battleOsan",
       photoCaption: "A U.S. Army bazooka team near Osan during the very first American ground battle of the war.",
-      reelBeats: [
-        "July 5, 1950: 540 American soldiers dig in on rainy hills near Osan.",
-        "33 North Korean tanks roll past—old rocket launchers bounce right off them!",
-        "The small American team is pushed back, but buys precious hours for more troops."
-      ],
       location: "Hills near Osan",
       command: "Lt. Col. Charles B. Smith",
       outcome: "Delayed enemy tanks for 7 hours",
@@ -472,13 +485,8 @@ window.KW_DATA = {
       phases: ["jun1950"], side: "comm", major: false, layout: "parchment-left",
       lon: 127.385, lat: 36.35, cardPos: [414, 466],
       gallery: ["kw05"],
-      film: "thisIsKorea",
+      video: "threeMin",
       photoCaption: "Gen. William F. Dean helped fight enemy tanks in Taejon using newer, stronger rocket launchers.",
-      reelBeats: [
-        "July 1950: U.S. soldiers fight street-by-street to hold the rail town of Taejon.",
-        "Brand-new bigger 'Super Bazookas' finally destroy North Korean tanks.",
-        "Taejon falls, but the delay saves the southern port city of Pusan."
-      ],
       location: "Taejon, South Korea",
       command: "Gen. William F. Dean",
       outcome: "Town lost, but bought time for Pusan",
@@ -509,13 +517,8 @@ window.KW_DATA = {
       streamer: "UN DEFENSIVE 1950",
       lon: 128.48, lat: 35.62, cardPos: [926, 480],
       gallery: ["kw06", "gen_pusan"],
-      film: "thisIsKorea",
+      video: "simpleHistory",
       photoCaption: "A U.S. big gun firing across the Naktong River to protect the final corner of South Korea in August 1950.",
-      reelBeats: [
-        "August 1950: South Korea and UN troops are pushed into one small corner near Pusan.",
-        "General Walker orders his soldiers to stand firm and keep the vital harbor open.",
-        "Ships bring in fresh troops and supplies every day until the enemy runs out of steam."
-      ],
       location: "Pusan &amp; Naktong River",
       command: "Lt. Gen. Walton Walker",
       outcome: "UN held the port &amp; stopped the advance",
@@ -546,13 +549,8 @@ window.KW_DATA = {
       streamer: "UN OFFENSIVE 1950",
       lon: 126.705, lat: 37.456, cardPos: [380, 366],
       gallery: ["kw07", "gen_inchon"],
-      film: "winterWar",
+      video: "battleInchon",
       photoCaption: "U.S. Marines carrying ladders on landing boats right before climbing Inchon’s harbor walls.",
-      reelBeats: [
-        "September 15, 1950: 261 ships from 6 nations gather outside Inchon harbor.",
-        "Inchon has giant 32-foot tides and tall concrete walls—almost impossible to attack!",
-        "Marines climb ladders over the wall and cut off North Korea’s supply roads."
-      ],
       location: "Inchon Harbor, Yellow Sea",
       command: "Gen. Douglas MacArthur",
       outcome: "Huge surprise victory that flipped the war",
@@ -582,13 +580,8 @@ window.KW_DATA = {
       phases: ["sep1950"], side: "un", major: false, layout: "parchment-left",
       lon: 126.978, lat: 37.566, cardPos: [430, 198],
       gallery: ["kw08", "gen_seoul"],
-      film: "secondSeoul",
+      video: "inchonLandings",
       photoCaption: "UN troops fighting behind sandbags in the streets of Seoul during the September 1950 battle.",
-      reelBeats: [
-        "September 22, 1950: Marines push from Inchon into the capital city of Seoul.",
-        "Tough street fighting breaks out behind sandbags and brick walls.",
-        "On September 27, South Korea's flag flies over the Capitol building again!"
-      ],
       location: "Seoul, South Korea",
       command: "Maj. Gen. Edward Almond",
       outcome: "Seoul returned to South Korea",
@@ -619,13 +612,8 @@ window.KW_DATA = {
       streamer: "UN OFFENSIVE 1950",
       lon: 125.762, lat: 39.039, cardPos: [380, 344],
       gallery: ["kw09"],
-      film: "winterWar",
+      video: "sixtySec",
       photoCaption: "U.S. 1st Cavalry soldiers moving through North Korea’s capital city, Pyongyang, in October 1950.",
-      reelBeats: [
-        "October 7, 1950: UN forces cross the 38th parallel into North Korea.",
-        "October 19: South Korean and U.S. troops enter North Korea's capital, Pyongyang.",
-        "Many hope the war will end by Christmas—not knowing China is moving closer."
-      ],
       location: "Pyongyang, North Korea",
       command: "Lt. Gen. Walker &amp; Gen. Paik Sun-yup",
       outcome: "North Korea's capital captured",
@@ -655,13 +643,8 @@ window.KW_DATA = {
       phases: ["nov1950"], side: "un", major: false, layout: "photo-left",
       lon: 127.44, lat: 39.15, cardPos: [906, 318],
       gallery: ["kw22"],
-      film: "winterWar",
+      video: "simpleHistory",
       photoCaption: "The huge battleship USS Missouri helped shell enemy targets along Korea’s east coast.",
-      reelBeats: [
-        "October 1950: U.S. ships sail around Korea to land Marines at Wonsan.",
-        "Over 2,000 floating underwater mines stall the fleet in the sea for days!",
-        "Fast South Korean troops arrive by road and capture Wonsan BEFORE the Marines land."
-      ],
       location: "Wonsan Harbor, East Sea",
       command: "Adm. A. Struble &amp; Gen. E. Almond",
       outcome: "East-coast supply port captured",
@@ -691,13 +674,8 @@ window.KW_DATA = {
       phases: ["nov1950"], side: "comm", major: false, layout: "parchment-left",
       lon: 125.81, lat: 39.67, cardPos: [364, 174],
       gallery: ["kw11"],
-      film: "turkishBrigade",
+      video: "causesChina",
       photoCaption: "UN artillery crews fighting hard during the cold November 1950 retreat along the Chongchon River.",
-      reelBeats: [
-        "November 25, 1950: China enters the war with a giant nighttime attack.",
-        "Brave soldiers from Turkey help guard the back of the retreating UN army.",
-        "American &amp; UN troops retreat nearly 200 miles south back toward Seoul."
-      ],
       location: "Chongchon River Valley",
       command: "Marshal Peng Dehuai &amp; Gen. W. Walker",
       outcome: "UN forced into a long 200-mile retreat",
@@ -728,13 +706,8 @@ window.KW_DATA = {
       streamer: "CCF INTERVENTION 1950–51",
       lon: 127.20, lat: 40.50, cardPos: [894, 186],
       gallery: ["kw10", "gen_chosin"],
-      film: "chosinHungnam",
+      video: "causesChina",
       photoCaption: "A steel bridge dropped by parachute helped Marines cross a giant cliff gap in December 1950.",
-      reelBeats: [
-        "Late November 1950: 120,000 Chinese soldiers surround 30,000 UN troops in deep snow.",
-        "It gets so cold—minus 30°F—that engines freeze and medicine turns to ice!",
-        "Cargo planes drop a bridge from the sky so troops can fight their way to the sea."
-      ],
       location: "Chosin Reservoir mountains",
       command: "Maj. Gen. O.P. Smith",
       outcome: "UN troops broke free to the coast",
@@ -765,13 +738,8 @@ window.KW_DATA = {
       streamer: "CCF INTERVENTION 1950–51",
       lon: 127.62, lat: 39.83, cardPos: [894, 240],
       gallery: ["kw12"],
-      film: "chosinHungnam",
+      video: "historyHoppers",
       photoCaption: "A Navy ship off Hungnam harbor on Christmas Eve 1950, after rescuing soldiers and families.",
-      reelBeats: [
-        "December 1950: 193 UN ships wait in Hungnam harbor to rescue escaping troops.",
-        "One cargo ship—the SS Meredith Victory—saves 14,000 Korean refugees at once!",
-        "By Christmas Eve, 105,000 troops and 98,000 everyday people sail safely south."
-      ],
       location: "Hungnam Port, East Sea",
       command: "Rear Adm. James H. Doyle",
       outcome: "Over 200,000 people saved by sea",
@@ -803,13 +771,8 @@ window.KW_DATA = {
       phases: ["jan1951"], side: "comm", major: false, layout: "photo-left",
       lon: 127.00, lat: 37.55, cardPos: [400, 344],
       gallery: ["kw13"],
-      film: "chineseEnter",
+      video: "koreanBrief",
       photoCaption: "UN machine-gunners guarding snowy hills during the brave February 1951 stand at Chipyong-ni.",
-      reelBeats: [
-        "January 4, 1951: Chinese and North Korean troops capture Seoul a second time.",
-        "New leader General Matthew Ridgway inspires tired UN troops to stand tall.",
-        "In February, U.S. and French soldiers stop four Chinese divisions at Chipyong-ni."
-      ],
       location: "Seoul &amp; Chipyong-ni",
       command: "Lt. Gen. Matthew B. Ridgway",
       outcome: "Stopped the Chinese push south",
@@ -840,13 +803,8 @@ window.KW_DATA = {
       streamer: "1ST UN COUNTEROFFENSIVE",
       lon: 127.73, lat: 37.88, cardPos: [918, 200],
       gallery: ["kw23"],
-      film: "chineseEnter",
+      video: "simpleHistory",
       photoCaption: "President Harry S. Truman and Gen. Douglas MacArthur meeting to discuss the Korean War.",
-      reelBeats: [
-        "March 1951: UN troops launch Operation Ripper and free Seoul for good.",
-        "General MacArthur wants to attack China directly; President Truman disagrees.",
-        "April 11, 1951: Truman replaces MacArthur to keep the war from spreading."
-      ],
       location: "Seoul &amp; Washington, D.C.",
       command: "Pres. Truman &amp; Gen. Ridgway",
       outcome: "Seoul stays free; war stays limited",
@@ -877,13 +835,8 @@ window.KW_DATA = {
       streamer: "CCF SPRING OFFENSIVE 1951",
       lon: 126.92, lat: 37.96, cardPos: [386, 224],
       gallery: ["kw14"],
-      film: "chineseEnter",
+      video: "threeMin",
       photoCaption: "A U.S. tank moving up beside Australian soldiers defending the Kapyong valley, April 1951.",
-      reelBeats: [
-        "April 1951: 250,000 Chinese soldiers charge south trying to recapture Seoul.",
-        "British soldiers hold a hilltop over the Imjin River for three days surrounded.",
-        "Australian, Canadian &amp; New Zealand troops block the valley at Kapyong."
-      ],
       location: "Imjin River &amp; Kapyong Valley",
       command: "British, Australian &amp; Canadian officers",
       outcome: "Seoul stayed safe from attack",
@@ -913,13 +866,8 @@ window.KW_DATA = {
       phases: ["1951"], side: "un", major: false, layout: "parchment-left",
       lon: 128.05, lat: 38.05, cardPos: [924, 434],
       gallery: ["kw24"],
-      film: "chineseEnter",
+      video: "simpleHistory",
       photoCaption: "Big mobile U.S. cannons firing in support of UN troops north of Seoul, May 1951.",
-      reelBeats: [
-        "May 1951: A second big spring attack strikes the Soyang River hills.",
-        "UN cannons fire five times more shells than usual to protect foot soldiers.",
-        "Both sides dig deep trenches near the 38th parallel—the war stops moving fast."
-      ],
       location: "Soyang River, east side",
       command: "Gen. James Van Fleet",
       outcome: "Strong trench line built near 38°N",
@@ -949,13 +897,8 @@ window.KW_DATA = {
       phases: ["1951", "1952"], side: "diplomacy", major: false, layout: "parchment-left",
       lon: 126.678, lat: 37.956, cardPos: [380, 444],
       gallery: ["kw16"],
-      film: "windUp",
+      video: "whyDivided",
       photoCaption: "UN Admiral John C. Daniel talking with news reporters outside the peace-talk zone at Panmunjom.",
-      reelBeats: [
-        "July 1951: Both sides agree to meet and talk about ending the fighting.",
-        "Meetings move to wooden huts inside a neutral zone at Panmunjom.",
-        "One hard question—what happens to prisoners of war—keeps talks stuck for 18 months."
-      ],
       location: "Kaesong &amp; Panmunjom",
       command: "Adm. C. Turner Joy &amp; Gen. Nam Il",
       outcome: "Talks stall over prisoner choices",
@@ -986,13 +929,8 @@ window.KW_DATA = {
       streamer: "UN SUMMER-FALL 1951",
       lon: 128.00, lat: 38.30, cardPos: [922, 316],
       gallery: ["kw15"],
-      film: "thisIsKorea",
+      video: "koreanBrief",
       photoCaption: "Rocky, tree-bare mountaintops during the exhausting autumn 1951 fight for Heartbreak Ridge.",
-      reelBeats: [
-        "August 1951: UN troops try to take high hills to make their line safer.",
-        "American, French &amp; South Korean soldiers climb steep, muddy mountain ridges.",
-        "The battle is so exhausting that reporters name the peak Heartbreak Ridge."
-      ],
       location: "Steep hills north of Yanggu",
       command: "U.S. 2nd Infantry Division",
       outcome: "Hills captured, but at a very high cost",
@@ -1025,13 +963,8 @@ window.KW_DATA = {
       streamer: "KOREA AIR CAMPAIGN",
       lon: 124.85, lat: 40.15, cardPos: [380, 198],
       gallery: ["kw25"],
-      film: "airForceStory",
+      video: "airCampaign",
       photoCaption: "U.S. F-86 Sabre jet fighters flying high over northwest Korea—the first big jet-vs-jet air war in history.",
-      reelBeats: [
-        "1951–1952: History’s first big battles between jet fighter planes happen here!",
-        "Fast American F-86 Sabres duel agile Soviet-made MiG-15 jets near the Yalu River.",
-        "UN pilots keep control of the sky so bombers and ground troops stay safer."
-      ],
       location: "Skies near the Yalu River",
       command: "5th Air Force &amp; Soviet pilots",
       outcome: "UN kept control of the sky",
@@ -1061,13 +994,8 @@ window.KW_DATA = {
       phases: ["1952"], side: "diplomacy", major: false, layout: "parchment-left",
       lon: 128.62, lat: 34.88, cardPos: [924, 526],
       gallery: ["kw18"],
-      film: "windUp",
+      video: "koreanBrief",
       photoCaption: "Prisoner-of-war camp compounds in southern Korea holding thousands of captured soldiers in 1952.",
-      reelBeats: [
-        "1952: Over 130,000 captured enemy soldiers live on an island called Koje-do.",
-        "Arguments inside the camp turn into riots—guards even lose their commander briefly!",
-        "UN builds smaller, calmer camps so prisoners can safely share where they want to go."
-      ],
       location: "Koje-do Island, South Korea",
       command: "Brig. Gen. Haydon Boatner",
       outcome: "Camps split into safer smaller areas",
@@ -1097,13 +1025,8 @@ window.KW_DATA = {
       phases: ["1952"], side: "comm", major: false, layout: "photo-left",
       lon: 127.32, lat: 38.34, cardPos: [924, 338],
       gallery: ["kw17"],
-      film: "thisIsKorea",
+      video: "threeMin",
       photoCaption: "Muddy trenches and hills during the fierce autumn 1952 battle for Triangle Hill.",
-      reelBeats: [
-        "October 1952: South Korean troops defend White Horse Hill as it changes hands 24 times!",
-        "Right next door, Triangle Hill sees 42 straight days of nonstop cannon fire.",
-        "Neither side gains much ground—showing how stuck the war has become."
-      ],
       location: "Central front hills",
       command: "Gen. Mark Clark &amp; Qin Jiwei",
       outcome: "Front line barely moved",
@@ -1133,13 +1056,8 @@ window.KW_DATA = {
       phases: ["1952", "1953"], side: "un", major: false, layout: "parchment-left",
       lon: 126.98, lat: 38.22, cardPos: [380, 326],
       gallery: ["kw26"],
-      film: "windUp",
+      video: "simpleHistory",
       photoCaption: "An armored carrier bringing supplies to UN troops guarding bare western hilltops in 1952.",
-      reelBeats: [
-        "1952–1953: Small lookout hills guard the roads leading straight to Seoul.",
-        "U.S., British, Canadian &amp; Colombian soldiers fight nighttime battles on Old Baldy.",
-        "Defenders at The Hook push back wave after wave to keep Seoul protected."
-      ],
       location: "Hills north of Seoul",
       command: "Commonwealth &amp; U.S. officers",
       outcome: "Roads to Seoul stayed guarded",
@@ -1171,13 +1089,8 @@ window.KW_DATA = {
       phases: ["1953"], side: "diplomacy", major: false, layout: "parchment-left",
       lon: 126.78, lat: 37.86, cardPos: [380, 444],
       gallery: ["kw27"],
-      film: "windUp",
+      video: "koreanBrief",
       photoCaption: "An Australian commander smiling warmly as a freed prisoner steps back to safety in 1953.",
-      reelBeats: [
-        "April 1953: Sick and hurt prisoners are traded first in 'Operation Little Switch.'",
-        "That kindness breaks the deadlock and helps both sides finish the truce.",
-        "Later in summer, 'Operation Big Switch' sends over 88,000 prisoners home!"
-      ],
       location: "Freedom Village, Munsan-ni",
       command: "UN &amp; Neutral Nations helpers",
       outcome: "Tens of thousands reunited with families",
@@ -1208,13 +1121,8 @@ window.KW_DATA = {
       streamer: "KOREA SUMMER 1953",
       lon: 127.46, lat: 38.43, cardPos: [918, 294],
       gallery: ["kw19"],
-      film: "airForceStory",
+      video: "sixtySec",
       photoCaption: "U.S. soldiers climbing trench slopes during the final battles of summer 1953.",
-      reelBeats: [
-        "Spring &amp; Summer 1953: Even as truce papers are almost ready, fighting flares up.",
-        "U.S., Colombian &amp; Ethiopian soldiers clash over a crest named Pork Chop Hill.",
-        "China's last big attack at Kumsong ends just one week before peace begins."
-      ],
       location: "Pork Chop Hill &amp; Kumsong",
       command: "U.S. 7th Div. &amp; ROK II Corps",
       outcome: "Final border locked before truce",
@@ -1245,13 +1153,8 @@ window.KW_DATA = {
       streamer: "ARMISTICE · 27 JUL 1953",
       lon: 126.678, lat: 37.956, cardPos: [380, 198],
       gallery: ["kw20", "gen_armistice"],
-      film: "windUp",
+      video: "whyDivided",
       photoCaption: "Generals signing the Korean Armistice Agreement inside the truce hall on July 27, 1953.",
-      reelBeats: [
-        "July 27, 1953 · 10:00 a.m.: Generals sign the truce papers in complete silence.",
-        "10:00 p.m.: All cannons and rifles stop after 3 years, 1 month, and 2 days.",
-        "A 2.5-mile-wide safe zone called the DMZ divides Korea to this day."
-      ],
       location: "Panmunjom, DMZ",
       command: "Gen. W.K. Harrison &amp; Gen. Nam Il",
       outcome: "Fighting stops &amp; DMZ created",
@@ -1283,13 +1186,8 @@ window.KW_DATA = {
       phases: ["postwar"], side: "diplomacy", major: true, layout: "photo-left",
       lon: 129.09, lat: 35.13, cardPos: [922, 490],
       gallery: ["kw21"],
-      film: "windUp",
+      video: "memorialWalk",
       photoCaption: "The peaceful United Nations Memorial Cemetery in Busan—the only UN military cemetery on Earth.",
-      reelBeats: [
-        "Opened in January 1951 in Busan to honor soldiers from around the world.",
-        "More than 2,300 service members from 11 nations rest here peacefully.",
-        "Other memorials stand in Hawaii and Washington, D.C. so no one is forgotten."
-      ],
       location: "Busan, South Korea",
       command: "UN &amp; ABMC caretakers",
       outcome: "A lasting place of honor and peace",

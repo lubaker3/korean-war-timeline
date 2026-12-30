@@ -1,7 +1,8 @@
 /* ==========================================================================
-   KOREAN WAR TIMELINE EXPERIENCE — INTERACTIVE APPLICATION ENGINE (V2)
-   Supports 27 unique events, photo galleries, real credits, Newsreel Film
-   multi-beat player, Who Was Involved forces card, and full offline export.
+   KOREAN WAR TIMELINE EXPERIENCE — INTERACTIVE APPLICATION ENGINE (V3)
+   5th-grade readable, 27 unique events, photo galleries with real credits,
+   clear two-sided UN vs. North Korea/China flags, and verified short
+   upper-elementary-friendly YouTube video links.
    ========================================================================== */
 (function () {
   "use strict";
@@ -17,19 +18,14 @@
   const I_VW = GEO.inset.viewBox[0];
   const I_VH = GEO.inset.viewBox[1];
   const COL_W = 88;
+  const COMM_CODES = new Set(["DPRK", "PRC", "USSR"]);
 
   const state = {
     view: "map",
     phaseId: "sep1950",
     showArrows: true,
     activeEventId: null,
-    flagPage: 0,
     photoIdx: 0,
-    mediaMode: "photo", // "photo" | "film"
-    reelPlaying: false,
-    reelTimer: null,
-    reelElapsed: 0,
-    reelDuration: 15,
     introShown: {}
   };
 
@@ -156,7 +152,6 @@
     el("path", { d: GEO.main.paths.north_korea }, coast);
     el("path", { d: GEO.main.paths.south_korea }, coast);
 
-    // 38th Parallel reference line (nudged cleanly left of sea label)
     const [px1, py38] = pMain(124.2, 38.0);
     const [px2] = pMain(129.8, 38.0);
     el("line", { x1: px1, y1: py38, x2: px2, y2: py38, class: "parallel-line", opacity: "0.72" }, svg);
@@ -193,7 +188,6 @@
       tx.textContent = c.name;
     });
 
-    // Subtle grain + soft horizontal edge fades
     el("rect", { x: 0, y: 0, width: VW, height: VH, filter: "url(#paper-grain)", opacity: "0.38", "pointer-events": "none" }, svg);
     const fl = el("linearGradient", { id: "edge-fade-l", x1: "0%", y1: "0%", x2: "100%", y2: "0%" }, defs);
     el("stop", { offset: "0%", "stop-color": "#131e24", "stop-opacity": "0.96" }, fl);
@@ -270,7 +264,7 @@
 
     document.getElementById("phase-banner-eyebrow").textContent = `${phase.eyebrow} · ${phaseEventsCount} EVENTS`;
     document.getElementById("phase-banner-title").innerHTML = phase.bannerTitle;
-    document.getElementById("phase-banner-sub").textContent = `${DATA.events.length} unique events across 1945–Present · Click any card for photos & film`;
+    document.getElementById("phase-banner-sub").textContent = `Click any card to read the story, see photos & YouTube links`;
 
     renderOverlayCards();
 
@@ -496,7 +490,7 @@
   }
 
   /* ==========================================================================
-     4. UPGRADED 3-PART DOSSIER MODAL (Gallery + Film Player + Forces + Map)
+     4. 3-PART DOSSIER MODAL (Two-Sided Flags + Photo Gallery + YouTube Link)
      ========================================================================== */
   function getActiveEvent() {
     return DATA.events.find((e) => e.id === state.activeEventId);
@@ -506,12 +500,8 @@
     const idx = DATA.events.findIndex((e) => e.id === eventId);
     if (idx === -1) return;
     const ev = DATA.events[idx];
-    stopReel();
     state.activeEventId = ev.id;
-    state.flagPage = 0;
     state.photoIdx = 0;
-    state.reelElapsed = 0;
-    setMediaMode("photo");
 
     document.getElementById("dossier-counter").textContent = `EVENT ${idx + 1} OF ${DATA.events.length}`;
     document.getElementById("dossier-panels").classList.toggle("layout-photo-left", ev.layout === "photo-left");
@@ -542,18 +532,14 @@
     prose.scrollTop = 0;
 
     renderDossierPhoto(ev);
-    renderDossierFlags(ev);
+    renderTwoSidedFlags(ev);
 
-    // Verified external public-domain film link
-    const filmObj = DATA.films[ev.film] || DATA.films.thisIsKorea;
-    const filmLink = document.getElementById("dossier-film-link");
-    filmLink.href = filmObj.url;
-    document.getElementById("dossier-film-label").innerHTML = `Watch: ${filmObj.title}`;
-
-    // Reel defaults
-    document.getElementById("reel-progress").style.width = "0%";
-    document.getElementById("reel-time").textContent = `0:00 / 0:${state.reelDuration}`;
-    updateReelCaption(ev, 0);
+    // Verified short YouTube video link for upper elementary students
+    const vid = (DATA.videos && DATA.videos[ev.video]) || DATA.videos.historyHoppers;
+    const vidLink = document.getElementById("dossier-video-link");
+    vidLink.href = vid.url;
+    document.getElementById("dossier-video-title").innerHTML = vid.title;
+    document.getElementById("dossier-video-channel").innerHTML = vid.channel;
 
     // Field Notebook
     const ph = getPhase(ev.phases[0]);
@@ -587,87 +573,26 @@
     document.getElementById("dossier-photo-credit").textContent = cred;
   }
 
-  function setMediaMode(mode) {
-    state.mediaMode = mode;
-    const vp = document.getElementById("photo-viewport");
-    vp.classList.toggle("is-film-mode", mode === "film");
-    document.getElementById("tab-media-photo").classList.toggle("is-active", mode === "photo");
-    document.getElementById("tab-media-photo").setAttribute("aria-selected", mode === "photo" ? "true" : "false");
-    document.getElementById("tab-media-film").classList.toggle("is-active", mode === "film");
-    document.getElementById("tab-media-film").setAttribute("aria-selected", mode === "film" ? "true" : "false");
-    if (mode === "film") {
-      startReel();
-    } else {
-      stopReel();
-    }
-  }
-
-  function updateReelCaption(ev, elapsed) {
-    const beats = ev.reelBeats && ev.reelBeats.length ? ev.reelBeats : [ev.photoCaption];
-    const bi = Math.min(beats.length - 1, Math.floor((elapsed / state.reelDuration) * beats.length));
-    document.getElementById("newsreel-caption").innerHTML = beats[bi];
-  }
-
-  function startReel() {
-    const ev = getActiveEvent();
-    if (!ev) return;
-    if (state.reelElapsed >= state.reelDuration) state.reelElapsed = 0;
-    state.reelPlaying = true;
-    const vp = document.getElementById("photo-viewport");
-    vp.classList.add("is-playing");
-    document.getElementById("reel-icon-play").style.display = "none";
-    document.getElementById("reel-icon-pause").style.display = "block";
-    clearInterval(state.reelTimer);
-    let lastBeat = -1;
-    state.reelTimer = setInterval(() => {
-      state.reelElapsed += 0.1;
-      if (state.reelElapsed >= state.reelDuration) {
-        state.reelElapsed = state.reelDuration;
-        stopReel();
-      }
-      const pct = (state.reelElapsed / state.reelDuration) * 100;
-      document.getElementById("reel-progress").style.width = `${pct}%`;
-      document.getElementById("reel-time").textContent = `0:${String(Math.floor(state.reelElapsed)).padStart(2, "0")} / 0:${state.reelDuration}`;
-      updateReelCaption(ev, state.reelElapsed);
-
-      // Rotate gallery image cleanly halfway through film reel if multiple images exist
-      const gallery = ev.gallery || [ev.id];
-      const beat = Math.floor((state.reelElapsed / state.reelDuration) * gallery.length);
-      if (gallery.length > 1 && beat !== lastBeat && beat < gallery.length) {
-        lastBeat = beat;
-        state.photoIdx = beat;
-        renderDossierPhoto(ev);
-      }
-    }, 100);
-  }
-
-  function stopReel() {
-    state.reelPlaying = false;
-    clearInterval(state.reelTimer);
-    const vp = document.getElementById("photo-viewport");
-    if (vp) vp.classList.remove("is-playing");
-    const pi = document.getElementById("reel-icon-play");
-    const pa = document.getElementById("reel-icon-pause");
-    if (pi && pa) {
-      pi.style.display = "block";
-      pa.style.display = "none";
-    }
-  }
-
-  function renderDossierFlags(ev) {
-    const strip = document.getElementById("dossier-flags");
-    const pager = document.getElementById("flags-pager");
+  function renderTwoSidedFlags(ev) {
+    const unBox = document.getElementById("dossier-flags-un");
+    const commBox = document.getElementById("dossier-flags-comm");
     const list = ev.flags || [];
-    const perPage = 4;
-    const totalPages = Math.ceil(list.length / perPage);
-    pager.style.display = totalPages > 1 ? "flex" : "none";
-    const slice = list.slice(state.flagPage * perPage, (state.flagPage + 1) * perPage);
-    strip.innerHTML = slice.map((code) => {
-      const f = DATA.flags[code];
-      return f ? `<div class="flag-item">${f.svg.replace("<svg ", '<svg class="flag-svg" ')}<span class="flag-name">${f.name}</span></div>` : "";
-    }).join("");
-    document.getElementById("btn-flags-prev").disabled = state.flagPage <= 0;
-    document.getElementById("btn-flags-next").disabled = state.flagPage >= totalPages - 1;
+
+    const unFlags = list.filter((c) => !COMM_CODES.has(c));
+    const commFlags = list.filter((c) => COMM_CODES.has(c));
+
+    const toHtml = (codes, emptyMsg) => {
+      if (!codes.length) return `<div class="side-none">${emptyMsg}</div>`;
+      return codes
+        .map((code) => {
+          const f = DATA.flags[code];
+          return f ? `<div class="flag-item">${f.svg.replace("<svg ", '<svg class="flag-svg" ')}<span class="flag-name">${f.name}</span></div>` : "";
+        })
+        .join("");
+    };
+
+    unBox.innerHTML = toHtml(unFlags, "—");
+    commBox.innerHTML = toHtml(commFlags, ev.id === "kw21" ? "All lives lost are remembered here" : "—");
   }
 
   function renderInsetMap(ev, phase) {
@@ -719,7 +644,7 @@
       title: phase.bannerTitle,
       paragraphs: [
         phase.bannerSub + ".",
-        "Click any card on the map or switch to the Chart view to learn about each event, who fought there, and see real photos and short newsreel clips."
+        "Click any card on the map or switch to the Chart view to read what happened, see which side each country fought on, view real photos, and open a short YouTube video."
       ],
       stats: [
         { val: phase.shortLabel, lbl: "Chapter" },
@@ -750,9 +675,8 @@
   }
 
   function showModal(id) { document.getElementById(id).hidden = false; }
-  function hideModal(id) { if (id === "dossier-modal") stopReel(); document.getElementById(id).hidden = true; }
+  function hideModal(id) { document.getElementById(id).hidden = true; }
   function hideAllModals() {
-    stopReel();
     ["dossier-modal", "era-modal", "stats-modal", "credits-modal", "help-overlay"].forEach((id) => {
       document.getElementById(id).hidden = true;
     });
@@ -808,16 +732,8 @@
       const idx = DATA.events.findIndex((e) => e.id === state.activeEventId);
       openDossier(DATA.events[(idx + 1) % DATA.events.length].id);
     });
-    document.getElementById("btn-flags-prev").addEventListener("click", () => {
-      if (state.flagPage > 0) { state.flagPage--; renderDossierFlags(getActiveEvent()); }
-    });
-    document.getElementById("btn-flags-next").addEventListener("click", () => {
-      state.flagPage++; renderDossierFlags(getActiveEvent());
-    });
 
-    // Gallery & Media Tabs
-    document.getElementById("tab-media-photo").addEventListener("click", () => setMediaMode("photo"));
-    document.getElementById("tab-media-film").addEventListener("click", () => setMediaMode("film"));
+    // Archival Photo Gallery arrows
     document.getElementById("btn-photo-prev").addEventListener("click", () => {
       const ev = getActiveEvent(); if (!ev) return;
       state.photoIdx--; renderDossierPhoto(ev);
@@ -825,22 +741,6 @@
     document.getElementById("btn-photo-next").addEventListener("click", () => {
       const ev = getActiveEvent(); if (!ev) return;
       state.photoIdx++; renderDossierPhoto(ev);
-    });
-    document.getElementById("btn-reel-play").addEventListener("click", () => {
-      if (state.reelPlaying) stopReel();
-      else {
-        document.getElementById("photo-viewport").classList.add("is-film-mode");
-        startReel();
-      }
-    });
-    document.getElementById("reel-bar").addEventListener("click", (e) => {
-      const ev = getActiveEvent(); if (!ev) return;
-      const rect = e.currentTarget.getBoundingClientRect();
-      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      state.reelElapsed = frac * state.reelDuration;
-      document.getElementById("reel-progress").style.width = `${frac * 100}%`;
-      document.getElementById("reel-time").textContent = `0:${String(Math.floor(state.reelElapsed)).padStart(2, "0")} / 0:${state.reelDuration}`;
-      updateReelCaption(ev, state.reelElapsed);
     });
 
     window.addEventListener("keydown", (e) => {

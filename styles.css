@@ -42,17 +42,22 @@ html, body {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   background: var(--bg-darkest);
   color: var(--cream);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
 }
 
-button {
+button, a, label, .legend-toggle {
   font-family: inherit;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 [hidden] {
@@ -102,14 +107,19 @@ body.state-splash #splash-bg {
 
 .splash-frame {
   position: absolute;
-  inset: 14px;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: max(12px, env(safe-area-inset-left));
   border: 1px solid rgba(231, 216, 168, 0.68);
   border-radius: 6px;
   box-shadow: inset 0 0 0 3px rgba(15, 13, 10, 0.4), inset 0 0 0 4px rgba(231, 216, 168, 0.22);
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding: 40px clamp(24px, 7vw, 96px);
+  padding: 28px clamp(20px, 7vw, 96px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .splash-content {
@@ -166,7 +176,7 @@ body.state-splash #splash-bg {
   line-height: 1.62;
   color: rgba(240, 236, 225, 0.82);
   margin: 0 auto 30px;
-  max-width: 410px;
+  max-width: 460px;
 }
 
 .btn-enter {
@@ -219,7 +229,7 @@ body.state-splash #splash-bg {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 7px 14px;
+  padding: max(7px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 7px max(14px, env(safe-area-inset-left));
   background: linear-gradient(180deg, #323639 0%, #232628 100%);
   border-bottom: 1px solid rgba(231, 216, 168, 0.32);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
@@ -337,7 +347,7 @@ body.state-splash #splash-bg {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 48%, transparent 64%, rgba(16, 26, 33, 0.24) 100%);
+  background: radial-gradient(ellipse at 50% 48%, transparent 68%, rgba(16, 26, 33, 0.14) 100%);
   z-index: 4;
 }
 
@@ -437,13 +447,24 @@ body.state-splash #splash-bg {
   transition: opacity 450ms ease;
 }
 
-.campaign-arrow {
+.campaign-arrow-halo {
   fill: none;
-  stroke-width: 3.1;
+  stroke: rgba(12, 20, 26, 0.56);
+  stroke-width: 6.2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.88;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.campaign-arrow {
+  fill: none;
+  stroke-width: 3.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.96;
   transition: opacity 350ms ease;
+  pointer-events: none;
 }
 
 .hide-arrows .campaign-arrow-group {
@@ -488,6 +509,13 @@ body.state-splash #splash-bg {
 .pin-marker.is-hovered {
   background: #ffd97d;
   transform: translate(-50%, -50%) scale(1.32);
+}
+
+.pin-marker::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
 }
 
 .pin-marker.is-major::after {
@@ -870,6 +898,8 @@ body.state-splash #splash-bg {
   height: 100%;
   overflow-x: auto;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--parchment-dim) rgba(0, 0, 0, 0.35);
 }
@@ -1193,6 +1223,7 @@ body.state-splash #splash-bg {
   align-items: stretch;
   gap: 5px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
 
@@ -1254,7 +1285,7 @@ body.state-splash #splash-bg {
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 5px 16px;
+  padding: 5px 16px max(5px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
@@ -1287,6 +1318,8 @@ body.state-splash #splash-bg {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .inst-action {
@@ -1319,7 +1352,7 @@ body.state-splash #splash-bg {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
 
 .modal-scrim {
@@ -1331,8 +1364,8 @@ body.state-splash #splash-bg {
 
 .btn-modal-close {
   position: absolute;
-  top: 16px;
-  right: 20px;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
   z-index: 720;
   display: inline-flex;
   align-items: center;
@@ -1375,6 +1408,7 @@ body.state-splash #splash-bg {
   max-width: 1240px;
   width: 100%;
   max-height: calc(100vh - 76px);
+  max-height: calc(100dvh - 76px);
 }
 
 .dossier-step {
@@ -1402,7 +1436,10 @@ body.state-splash #splash-bg {
   min-width: 0;
   position: relative;
   max-height: calc(100vh - 82px);
+  max-height: calc(100dvh - 82px);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   padding: 20px 6px 14px;
 }
 
@@ -1611,6 +1648,8 @@ body.state-splash #splash-bg {
   color: #27221b;
   max-height: 235px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   padding: 0 8px 14px 0;
   scrollbar-width: thin;
   scrollbar-color: rgba(124, 108, 78, 0.55) rgba(204, 185, 141, 0.22);
@@ -1839,8 +1878,8 @@ body.state-splash #splash-bg {
 /* Dossier Counter Pill */
 .dossier-counter-pill {
   position: absolute;
-  top: 18px;
-  left: 22px;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
   z-index: 720;
   background: rgba(24, 28, 30, 0.9);
   border: 1px solid rgba(231, 216, 168, 0.52);
@@ -2300,7 +2339,10 @@ body.state-splash #splash-bg {
   z-index: 715;
   width: min(680px, 100%);
   max-height: calc(100vh - 56px);
+  max-height: calc(100dvh - 56px);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   background: linear-gradient(180deg, #2d3134 0%, #1e2123 100%);
   border: 1.5px solid rgba(231, 216, 168, 0.72);
   border-radius: 5px;
@@ -2611,4 +2653,318 @@ body.state-splash #splash-bg {
   .dossier-step { display: none; }
   .help-bubble-phases { left: 16px; right: 16px; transform: none; bottom: 155px; max-width: none; }
   .help-bubble-view { bottom: 270px; }
+}
+
+/* ==========================================================================
+   7. MOBILE EVENT RAIL & iOS SAFARI ENHANCEMENTS
+   ========================================================================== */
+.mobile-event-rail {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .event-tile {
+    width: clamp(78px, 7.8vw, 98px);
+  }
+}
+
+@media (max-width: 780px) {
+  .parchment-prose {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+  .btn-archival {
+    min-height: 34px;
+    padding: 6px 10px;
+  }
+  .phase-btn {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .step-btn {
+    width: 30px;
+    height: 26px;
+    font-size: 17px;
+  }
+  .view-switch {
+    height: 34px;
+    width: 138px;
+  }
+  .gallery-arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+  }
+  .btn-modal-close, .btn-dialog-close {
+    min-height: 36px;
+  }
+  .dossier-counter-pill {
+    font-size: 9.5px;
+    padding: 6px 11px;
+  }
+  .dossier-stage {
+    padding-top: 44px;
+  }
+  .panel-parchment,
+  .panel-photo,
+  .layout-photo-left .panel-photo,
+  .panel-notebook {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Splash screen centered & readable over full-bleed portrait photo */
+  #splash-bg {
+    background-position: 36% center;
+  }
+  .splash-vignette {
+    background: linear-gradient(180deg, rgba(14, 12, 10, 0.72) 0%, rgba(12, 10, 8, 0.86) 55%, rgba(10, 9, 7, 0.94) 100%);
+  }
+  .splash-frame {
+    justify-content: center;
+    padding: 22px 18px;
+  }
+  .splash-title {
+    font-size: clamp(44px, 14vw, 62px);
+  }
+  .splash-lead {
+    font-size: 14px;
+    line-height: 1.54;
+    margin-bottom: 22px;
+  }
+  .btn-enter {
+    min-height: 46px;
+    padding: 12px 26px 12px 30px;
+  }
+
+  /* Compact top bar so nothing wraps awkwardly on iPhone SE / iPhone 15 */
+  #header {
+    gap: 8px;
+    padding-top: max(6px, env(safe-area-inset-top));
+    padding-bottom: 6px;
+  }
+  .header-title {
+    display: none;
+  }
+  .header-left {
+    flex: 1 1 auto;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .header-left::-webkit-scrollbar { display: none; }
+  .btn-start-over {
+    padding: 6px 9px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Hide floating cards/lines on narrow portrait phones; use clean tappable rail + crisp pins */
+  #map-cards-layer,
+  #map-lines-layer {
+    display: none;
+  }
+
+  #legend {
+    top: 8px;
+    left: 8px;
+    bottom: auto;
+    min-width: 0;
+    max-width: 174px;
+    padding: 6px 8px 7px;
+    background: rgba(20, 24, 26, 0.88);
+  }
+  .legend-eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+  }
+  .legend-heading {
+    display: none;
+  }
+  .legend-year-cell {
+    display: none;
+  }
+  .legend-swatch-cell {
+    padding: 2px 5px 2px 0;
+    width: 18px;
+  }
+  .swatch {
+    width: 14px;
+    height: 8px;
+  }
+  .legend-label {
+    font-size: 9.8px;
+    padding: 1px 0;
+  }
+  .legend-divider {
+    margin: 5px 0 4px;
+  }
+  .legend-footer-row {
+    margin-bottom: 4px;
+    gap: 6px;
+  }
+  .legend-toggle {
+    min-height: 24px;
+    gap: 6px;
+  }
+
+  /* Horizontally scrollable tappable event chips docked cleanly above the parchment footer */
+  .mobile-event-rail {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 18px;
+    z-index: 26;
+    padding: 6px max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left));
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    pointer-events: auto;
+  }
+  .mobile-event-rail::-webkit-scrollbar { display: none; }
+
+  .mobile-event-chip {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 168px;
+    max-width: 215px;
+    padding: 6px 10px 6px 6px;
+    background: rgba(24, 28, 30, 0.94);
+    border: 1px solid rgba(231, 216, 168, 0.78);
+    border-left-width: 4px;
+    border-radius: 6px;
+    color: var(--cream);
+    text-align: left;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.52);
+  }
+  .mobile-event-chip.side-un { border-left-color: var(--un-blue-bright); }
+  .mobile-event-chip.side-comm { border-left-color: var(--comm-red-bright); }
+  .mobile-event-chip.side-diplomacy { border-left-color: var(--parchment); }
+  .mobile-event-chip:active {
+    transform: scale(0.97);
+    background: rgba(44, 50, 54, 0.98);
+  }
+
+  .chip-thumb {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 32px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #111;
+    border: 1px solid rgba(231, 216, 168, 0.35);
+  }
+  .chip-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .chip-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 2px;
+  }
+  .chip-title {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--cream);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chip-date {
+    font-size: 9.2px;
+    color: rgba(231, 216, 168, 0.85);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Compact footer & chart hint on portrait phones */
+  .footer-inner {
+    gap: 6px;
+    padding: 5px max(10px, env(safe-area-inset-right)) 7px max(10px, env(safe-area-inset-left));
+  }
+  .footer-label {
+    font-size: 10.5px;
+  }
+  .chart-hint {
+    left: 10px;
+    right: 10px;
+    bottom: 18px;
+    text-align: center;
+    font-size: 10px;
+  }
+  .inst-title {
+    font-size: 10.2px;
+    letter-spacing: 0.08em;
+  }
+  .inst-navy {
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: 8px;
+    gap: 8px;
+  }
+  .inst-seal {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+  }
+  .inst-slate {
+    min-width: 108px;
+  }
+  .inst-action {
+    font-size: 10.5px;
+    padding: 8px 8px;
+  }
+  .hide-xs {
+    display: none;
+  }
+  .modal-overlay {
+    padding: max(10px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+  .dark-dialog {
+    padding: 16px 15px 18px;
+  }
+  .help-bubble-card {
+    top: 22%;
+  }
+}
+
+/* iOS landscape phones (short viewport height) */
+@media (max-height: 460px) and (orientation: landscape) {
+  .splash-frame {
+    padding: 14px 28px;
+  }
+  .splash-title {
+    font-size: 40px;
+  }
+  .splash-lead {
+    font-size: 12.5px;
+    margin-bottom: 14px;
+  }
+  #header {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .footer-inner {
+    min-height: 46px;
+    padding: 4px 12px 5px;
+  }
+  #institutional-footer {
+    min-height: 30px;
+  }
+  .phase-banner {
+    display: none;
+  }
 }

@@ -54,20 +54,31 @@
 
   function arrowCurveD(pts, projFn) {
     const xy = pts.map(([lo, la]) => projFn(lo, la));
+    if (xy.length < 2) return "";
     if (xy.length === 2) {
       const [x1, y1] = xy[0], [x2, y2] = xy[1];
-      const mx = (x1 + x2) / 2 - (y2 - y1) * 0.14;
-      const my = (y1 + y2) / 2 + (x2 - x1) * 0.14;
-      return `M${x1.toFixed(1)},${y1.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+      const dx = x2 - x1, dy = y2 - y1;
+      const c1x = x1 + dx * 0.35 - dy * 0.12;
+      const c1y = y1 + dy * 0.35 + dx * 0.12;
+      const c2x = x1 + dx * 0.65 - dy * 0.12;
+      const c2y = y1 + dy * 0.65 + dx * 0.12;
+      return `M${x1.toFixed(1)},${y1.toFixed(1)} C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`;
     }
+    // Smooth Catmull-Rom spline converted to Cubic Bezier segments (passes cleanly through all waypoints)
+    const tension = 0.20;
     let d = `M${xy[0][0].toFixed(1)},${xy[0][1].toFixed(1)}`;
-    for (let i = 1; i < xy.length - 1; i++) {
-      const cx = (xy[i][0] + xy[i + 1][0]) / 2;
-      const cy = (xy[i][1] + xy[i + 1][1]) / 2;
-      d += ` Q${xy[i][0].toFixed(1)},${xy[i][1].toFixed(1)} ${cx.toFixed(1)},${cy.toFixed(1)}`;
+    for (let i = 0; i < xy.length - 1; i++) {
+      const p0 = xy[Math.max(0, i - 1)];
+      const p1 = xy[i];
+      const p2 = xy[i + 1];
+      const p3 = xy[Math.min(xy.length - 1, i + 2)];
+      const c1x = p1[0] + (p2[0] - p0[0]) * tension;
+      const c1y = p1[1] + (p2[1] - p0[1]) * tension;
+      const c2x = p2[0] - (p3[0] - p1[0]) * tension;
+      const c2y = p2[1] - (p3[1] - p1[1]) * tension;
+      d += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
     }
-    const last = xy[xy.length - 1];
-    return d + ` T${last[0].toFixed(1)},${last[1].toFixed(1)}`;
+    return d;
   }
 
   function plainText(html) {
@@ -95,49 +106,53 @@
     svg.innerHTML = "";
     const defs = el("defs", {}, svg);
 
-    const og = el("radialGradient", { id: "ocean-grad", cx: "53%", cy: "48%", r: "65%" }, defs);
-    el("stop", { offset: "0%", "stop-color": "#5d8ba3" }, og);
-    el("stop", { offset: "60%", "stop-color": "#3d657a" }, og);
-    el("stop", { offset: "100%", "stop-color": "#2a495a" }, og);
+    const og = el("radialGradient", { id: "ocean-grad", gradientUnits: "userSpaceOnUse", cx: "662", cy: "348", r: "1450" }, defs);
+    el("stop", { offset: "0%", "stop-color": "#5f8ea7" }, og);
+    el("stop", { offset: "48%", "stop-color": "#3f697f" }, og);
+    el("stop", { offset: "100%", "stop-color": "#264354" }, og);
 
     const mg = el("radialGradient", { id: "medal-gold", cx: "36%", cy: "30%", r: "70%" }, defs);
     el("stop", { offset: "0%", "stop-color": "#ffebb0" }, mg);
     el("stop", { offset: "58%", "stop-color": "#cfa042" }, mg);
     el("stop", { offset: "100%", "stop-color": "#7b5816" }, mg);
 
-    function makeMarker(id, color) {
-      const m = el("marker", { id, viewBox: "0 0 10 10", refX: "7.5", refY: "5", markerWidth: "5.2", markerHeight: "5.2", orient: "auto-start-reverse" }, defs);
-      el("path", { d: "M0,1 L9,5 L0,9 L2.2,5 Z", fill: color }, m);
+    function makeMarker(id, color, strokeColor) {
+      const m = el("marker", { id, viewBox: "0 0 12 12", refX: "8.2", refY: "6", markerWidth: "5.8", markerHeight: "5.8", orient: "auto-start-reverse" }, defs);
+      el("path", { d: "M1,1.6 L10.6,6 L1,10.4 L3.4,6 Z", fill: color, stroke: strokeColor, "stroke-width": "0.9", "stroke-linejoin": "round" }, m);
     }
-    makeMarker("arrow-un", "#8ecae6");
-    makeMarker("arrow-comm", "#f06e6e");
+    makeMarker("arrow-un", "#98d4f0", "#11222e");
+    makeMarker("arrow-comm", "#f57676", "#2b1111");
 
     const clip = el("clipPath", { id: "korea-clip" }, defs);
     el("path", { d: GEO.main.paths.north_korea }, clip);
     el("path", { d: GEO.main.paths.south_korea }, clip);
 
-    el("rect", { x: 0, y: 0, width: VW, height: VH, fill: "url(#ocean-grad)" }, svg);
+    // Panoramic ocean fills any aspect ratio (ultrawide desktop or tall portrait iPhone)
+    el("rect", { x: -1200, y: -700, width: 3680, height: 2080, fill: "url(#ocean-grad)" }, svg);
 
-    const grat = el("g", { opacity: "0.32" }, svg);
-    for (let lon = 120; lon <= 136; lon += 2) {
-      const [x1, y1] = pMain(lon, 45);
-      const [x2, y2] = pMain(lon, 31);
-      el("line", { x1, y1, x2, y2, stroke: "#b7ced6", "stroke-width": "0.6" }, grat);
+    const grat = el("g", { opacity: "0.26" }, svg);
+    for (let lon = 92; lon <= 162; lon += 2) {
+      const [x1, y1] = pMain(lon, 62);
+      const [x2, y2] = pMain(lon, 10);
+      el("line", { x1, y1, x2, y2, stroke: "#c4dbe3", "stroke-width": lon % 10 === 0 ? "0.9" : "0.55" }, grat);
     }
-    for (let lat = 33; lat <= 43; lat += 2) {
-      const [x1, y1] = pMain(116, lat);
-      const [x2, y2] = pMain(139, lat);
-      el("line", { x1, y1, x2, y2, stroke: "#b7ced6", "stroke-width": "0.6" }, grat);
+    for (let lat = 12; lat <= 60; lat += 2) {
+      const [x1, y1] = pMain(90, lat);
+      const [x2, y2] = pMain(164, lat);
+      el("line", { x1, y1, x2, y2, stroke: "#c4dbe3", "stroke-width": lat % 10 === 0 ? "0.9" : "0.55" }, grat);
     }
 
     const land = el("g", { class: "surrounding-land" }, svg);
     const landAttrs = { fill: "#7d8360", stroke: "rgba(244,234,200,0.48)", "stroke-width": "1.05" };
+    if (GEO.main.paths.mongolia) el("path", { d: GEO.main.paths.mongolia, ...landAttrs, fill: "#767c59" }, land);
     el("path", { d: GEO.main.paths.china, ...landAttrs }, land);
     el("path", { d: GEO.main.paths.russia, ...landAttrs, fill: "#717756" }, land);
     el("path", { d: GEO.main.paths.japan, ...landAttrs, fill: "#858b67" }, land);
+    if (GEO.main.paths.taiwan) el("path", { d: GEO.main.paths.taiwan, ...landAttrs, fill: "#838965" }, land);
 
-    el("path", { d: GEO.main.paths.north_korea, fill: "#0e161a", transform: "translate(2,3)", opacity: "0.55" }, svg);
-    el("path", { d: GEO.main.paths.south_korea, fill: "#0e161a", transform: "translate(2,3)", opacity: "0.55" }, svg);
+    // Subtle peninsula drop shadow & base landmass
+    el("path", { d: GEO.main.paths.north_korea, fill: "#0e161a", transform: "translate(2,3)", opacity: "0.52" }, svg);
+    el("path", { d: GEO.main.paths.south_korea, fill: "#0e161a", transform: "translate(2,3)", opacity: "0.52" }, svg);
     el("path", { d: GEO.main.paths.north_korea, fill: "#8d936c" }, svg);
     el("path", { d: GEO.main.paths.south_korea, fill: "#8d936c" }, svg);
 
@@ -159,7 +174,6 @@
     p38t.textContent = "38°N";
 
     mapGroups.frontline = el("g", {}, svg);
-    mapGroups.arrows = el("g", { class: "campaign-arrow-group" }, svg);
 
     const labels = el("g", {}, svg);
     const oLabels = [
@@ -167,10 +181,17 @@
       { t: "EAST SEA", lon: 132.2, lat: 38.9, rot: 0 },
       { t: "(SEA OF JAPAN)", lon: 132.2, lat: 38.3, rot: 0, sm: true },
       { t: "KOREA STRAIT", lon: 129.6, lat: 34.3, rot: -28 },
+      { t: "EAST CHINA SEA", lon: 124.2, lat: 29.2, rot: -10 },
+      { t: "PACIFIC OCEAN", lon: 141.5, lat: 34.5, rot: 0 },
       { t: "MANCHURIA", lon: 123.6, lat: 42.1, c: true },
       { t: "CHINA", lon: 120.4, lat: 40.3, c: true },
+      { t: "CHINA", lon: 112.5, lat: 34.0, c: true },
       { t: "USSR", lon: 131.8, lat: 43.2, c: true },
-      { t: "JAPAN", lon: 132.4, lat: 34.7, c: true }
+      { t: "SIBERIA", lon: 117.5, lat: 48.0, c: true },
+      { t: "MONGOLIA", lon: 109.0, lat: 46.2, c: true },
+      { t: "JAPAN", lon: 132.4, lat: 34.7, c: true },
+      { t: "JAPAN", lon: 139.2, lat: 36.2, c: true },
+      { t: "TAIWAN", lon: 120.8, lat: 23.8, c: true }
     ];
     oLabels.forEach((lbl) => {
       const [x, y] = pMain(lbl.lon, lbl.lat);
@@ -188,25 +209,51 @@
       tx.textContent = c.name;
     });
 
-    el("rect", { x: 0, y: 0, width: VW, height: VH, filter: "url(#paper-grain)", opacity: "0.38", "pointer-events": "none" }, svg);
-    const fl = el("linearGradient", { id: "edge-fade-l", x1: "0%", y1: "0%", x2: "100%", y2: "0%" }, defs);
-    el("stop", { offset: "0%", "stop-color": "#2a495a", "stop-opacity": "0.85" }, fl);
-    el("stop", { offset: "100%", "stop-color": "#2a495a", "stop-opacity": "0" }, fl);
-    const fr = el("linearGradient", { id: "edge-fade-r", x1: "100%", y1: "0%", x2: "0%", y2: "0%" }, defs);
-    el("stop", { offset: "0%", "stop-color": "#2a495a", "stop-opacity": "0.85" }, fr);
-    el("stop", { offset: "100%", "stop-color": "#2a495a", "stop-opacity": "0" }, fr);
-    el("rect", { x: 0, y: 0, width: 120, height: VH, fill: "url(#edge-fade-l)", "pointer-events": "none" }, svg);
-    el("rect", { x: VW - 120, y: 0, width: 120, height: VH, fill: "url(#edge-fade-r)", "pointer-events": "none" }, svg);
+    // Arrows sit ABOVE coastlines, frontlines, labels, and city dots so they are never covered
+    mapGroups.arrows = el("g", { class: "campaign-arrow-group" }, svg);
+
+    updateDynamicViewBox();
   }
 
   function getSvgViewportTransform() {
     const view = document.getElementById("map-view");
-    const w = view.clientWidth;
-    const h = view.clientHeight;
-    const scale = Math.min(w / VW, h / VH);
-    const ox = (w - VW * scale) / 2;
-    const oy = (h - VH * scale) / 2;
-    return { scale, ox, oy, w, h };
+    const w = view.clientWidth || window.innerWidth;
+    const h = view.clientHeight || window.innerHeight;
+    const isPhone = w <= 640;
+
+    let vbX, vbY, vbW, vbH, scale;
+    if (isPhone) {
+      // Portrait phone: zoom snugly onto the Korean Peninsula while reserving bottom room for the tappable event rail
+      const coreW = 485;
+      const coreH = 665;
+      const railReserve = Math.min(130, h * 0.24);
+      const availH = Math.max(200, h - railReserve);
+      scale = Math.min(w / coreW, availH / coreH);
+      vbW = w / scale;
+      vbH = h / scale;
+      const centerX = 662;
+      const centerY = 348 + (railReserve / 2) / scale;
+      vbX = centerX - vbW / 2;
+      vbY = centerY - vbH / 2;
+    } else {
+      // Desktop / tablet / landscape: keep core frame centered on Korea & floating cards, expand viewBox edge-to-edge
+      scale = Math.min(w / VW, h / VH);
+      vbW = w / scale;
+      vbH = h / scale;
+      vbX = (VW - vbW) / 2;
+      vbY = (VH - vbH) / 2;
+    }
+    const ox = -vbX * scale;
+    const oy = -vbY * scale;
+    return { scale, ox, oy, vbX, vbY, vbW, vbH, w, h, isPhone };
+  }
+
+  function updateDynamicViewBox() {
+    const svg = document.getElementById("theater-map");
+    if (!svg) return null;
+    const tf = getSvgViewportTransform();
+    svg.setAttribute("viewBox", `${tf.vbX.toFixed(1)} ${tf.vbY.toFixed(1)} ${tf.vbW.toFixed(1)} ${tf.vbH.toFixed(1)}`);
+    return tf;
   }
 
   function svgToOverlayPx(sx, sy, tf) {
@@ -242,13 +289,18 @@
     const ag = mapGroups.arrows;
     ag.innerHTML = "";
     (phase.arrows || []).forEach((ar) => {
-      const color = ar.side === "un" ? "#8ecae6" : "#f06e6e";
+      const d = arrowCurveD(ar.pts, pMain);
+      const color = ar.side === "un" ? "#98d4f0" : "#f57676";
       const marker = ar.side === "un" ? "url(#arrow-un)" : "url(#arrow-comm)";
       el("path", {
-        d: arrowCurveD(ar.pts, pMain),
+        d,
+        class: "campaign-arrow-halo"
+      }, ag);
+      el("path", {
+        d,
         stroke: color,
         class: "campaign-arrow arrow-animated",
-        "stroke-dasharray": ar.dashed ? "5 5" : "9 5",
+        "stroke-dasharray": ar.dashed ? "6 5" : "10 5",
         "marker-end": marker
       }, ag);
     });
@@ -264,7 +316,7 @@
 
     document.getElementById("phase-banner-eyebrow").textContent = `${phase.eyebrow} · ${phaseEventsCount} EVENTS`;
     document.getElementById("phase-banner-title").innerHTML = phase.bannerTitle;
-    document.getElementById("phase-banner-sub").textContent = `Click any card to read the story, see photos & YouTube links`;
+    document.getElementById("phase-banner-sub").textContent = `Tap any card or pin to read what happened, see photos & watch short videos`;
 
     renderOverlayCards();
 
@@ -281,9 +333,14 @@
     markersLayer.innerHTML = "";
     cardsLayer.innerHTML = "";
 
-    const tf = getSvgViewportTransform();
+    const tf = updateDynamicViewBox() || getSvgViewportTransform();
     const events = DATA.events.filter((e) => e.phases.includes(phase.id));
     const isNarrow = tf.w < 780;
+    const rail = document.getElementById("mobile-event-rail");
+    if (rail) {
+      rail.innerHTML = "";
+      rail.scrollLeft = 0;
+    }
 
     // Compute pin positions and gently separate any dots closer than 22px
     const pinPts = events.map((ev) => {
@@ -297,7 +354,7 @@
           const dxp = pinPts[j].x - pinPts[i].x;
           const dyp = pinPts[j].y - pinPts[i].y;
           const dist = Math.hypot(dxp, dyp);
-          const minDist = 23;
+          const minDist = tf.isPhone ? 28 : 23;
           if (dist < minDist) {
             const ang = dist < 0.5 ? (i * 1.7 + j * 0.9) : Math.atan2(dyp, dxp);
             const push = (minDist - dist) * 0.52;
@@ -359,6 +416,21 @@
         </div>
       `;
       cardsLayer.appendChild(card);
+
+      if (rail) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = `mobile-event-chip side-${ev.side}`;
+        chip.innerHTML = `
+          <span class="chip-thumb"><img src="${IMGS[primaryImg]}" alt="" /></span>
+          <span class="chip-text">
+            <span class="chip-title">${ev.major ? "&#9733; " : ""}${ev.shortTitle}</span>
+            <span class="chip-date">${ev.dateLabel}</span>
+          </span>
+        `;
+        chip.addEventListener("click", () => openDossier(ev.id));
+        rail.appendChild(chip);
+      }
 
       const setHover = (on) => {
         pin.classList.toggle("is-hovered", on);
@@ -486,6 +558,10 @@
       b.classList.toggle("is-active", active);
       b.setAttribute("aria-selected", active ? "true" : "false");
     });
+    const activeBtn = document.querySelector(".phase-btn.is-active");
+    if (activeBtn && activeBtn.scrollIntoView) {
+      activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
     document.getElementById("btn-prev-phase").disabled = idx <= 0;
     document.getElementById("btn-next-phase").disabled = idx >= DATA.phases.length - 1;
   }
@@ -714,7 +790,8 @@
     document.getElementById("btn-enter").addEventListener("click", () => {
       document.body.classList.remove("state-splash");
       document.getElementById("app").setAttribute("aria-hidden", "false");
-      setTimeout(() => renderOverlayCards(), 200);
+      requestAnimationFrame(() => { updateDynamicViewBox(); renderOverlayCards(); });
+      setTimeout(() => renderOverlayCards(), 240);
     });
     document.getElementById("btn-start-over").addEventListener("click", () => {
       hideAllModals();
@@ -784,12 +861,18 @@
     });
 
     let resizeRaf = null;
-    window.addEventListener("resize", () => {
+    const handleViewportChange = () => {
       if (resizeRaf) cancelAnimationFrame(resizeRaf);
       resizeRaf = requestAnimationFrame(() => {
+        updateDynamicViewBox();
         if (state.view === "map") renderOverlayCards();
       });
-    });
+    };
+    window.addEventListener("resize", handleViewportChange);
+    window.addEventListener("orientationchange", () => setTimeout(handleViewportChange, 160));
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", handleViewportChange);
+    }
   }
 
   function init() {

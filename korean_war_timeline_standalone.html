@@ -336,9 +336,9 @@ body.state-splash #splash-bg {
   pointer-events: auto;
 }
 
-/* Map View */
+/* Map View — Bright Classroom-Friendly Atlas Palette */
 #map-view {
-  background: radial-gradient(ellipse at 54% 48%, #2a3e48 0%, #1d2c34 62%, #111a20 100%);
+  background: radial-gradient(ellipse at 54% 48%, #548096 0%, #3a5f73 62%, #294656 100%);
 }
 
 #map-view::after {
@@ -346,7 +346,7 @@ body.state-splash #splash-bg {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 48%, transparent 56%, rgba(12, 17, 20, 0.58) 100%);
+  background: radial-gradient(ellipse at 50% 48%, transparent 64%, rgba(16, 26, 33, 0.24) 100%);
   z-index: 4;
 }
 
@@ -370,7 +370,7 @@ body.state-splash #splash-bg {
   font-family: var(--font-display);
   font-size: 13px;
   letter-spacing: 0.34em;
-  fill: rgba(226, 236, 240, 0.38);
+  fill: rgba(242, 248, 250, 0.56);
   text-anchor: middle;
   pointer-events: none;
   user-select: none;
@@ -378,46 +378,49 @@ body.state-splash #splash-bg {
 
 .map-country-label {
   font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 11px;
+  font-weight: 800;
+  font-size: 11.5px;
   letter-spacing: 0.24em;
-  fill: rgba(242, 235, 214, 0.58);
+  fill: rgba(255, 249, 230, 0.80);
   text-anchor: middle;
   pointer-events: none;
   user-select: none;
+  paint-order: stroke;
+  stroke: rgba(24, 30, 22, 0.45);
+  stroke-width: 2.2px;
 }
 
 .map-city-label {
   font-family: var(--font-sans);
-  font-size: 9.5px;
-  font-weight: 600;
+  font-size: 9.8px;
+  font-weight: 700;
   letter-spacing: 0.08em;
-  fill: rgba(244, 238, 220, 0.78);
+  fill: #fff9e8;
   pointer-events: none;
   user-select: none;
   paint-order: stroke;
-  stroke: rgba(16, 22, 26, 0.75);
-  stroke-width: 2.5px;
+  stroke: rgba(16, 22, 26, 0.78);
+  stroke-width: 2.6px;
 }
 
 .map-city-dot {
-  fill: rgba(244, 238, 220, 0.7);
-  stroke: rgba(16, 22, 26, 0.85);
-  stroke-width: 0.8;
+  fill: #fff9e8;
+  stroke: rgba(16, 22, 26, 0.88);
+  stroke-width: 0.9;
 }
 
 .river-line {
   fill: none;
-  stroke: rgba(154, 194, 210, 0.38);
-  stroke-width: 1.2;
+  stroke: rgba(212, 238, 250, 0.68);
+  stroke-width: 1.35;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .parallel-line {
   fill: none;
-  stroke: rgba(231, 216, 168, 0.65);
-  stroke-width: 1.2;
+  stroke: rgba(255, 242, 198, 0.85);
+  stroke-width: 1.35;
   stroke-dasharray: 6 4;
 }
 
@@ -753,9 +756,9 @@ body.state-splash #splash-bg {
   transition: filter 300ms ease, opacity 300ms ease;
 }
 
-.swatch-un { background: var(--un-blue); }
-.swatch-comm { background: var(--comm-red); }
-.swatch-neutral { background: var(--neutral-olive); }
+.swatch-un { background: #3b7ea1; }
+.swatch-comm { background: #c03238; }
+.swatch-neutral { background: #7f8662; }
 
 .legend-dimmed {
   filter: grayscale(85%);
@@ -2921,41 +2924,34 @@ body.state-splash #splash-bg {
             </div>
           </div>
 
-          <!-- Panel B: Tilted Archival Photo Print / Newsreel Film Frame -->
+          <!-- Panel B: Tilted Archival Photo Print + Short YouTube Video Link -->
           <div class="dossier-panel panel-photo">
             <div class="photo-frame">
-              <div class="media-tabs" role="tablist" aria-label="Archival media mode">
-                <button type="button" class="media-tab is-active" id="tab-media-photo" role="tab" aria-selected="true">Archival Photos</button>
-                <button type="button" class="media-tab" id="tab-media-film" role="tab" aria-selected="false">Newsreel Film</button>
-              </div>
+              <div class="photo-frame-label">Archival Photo</div>
               <div class="photo-viewport" id="photo-viewport">
                 <img id="dossier-photo" src="" alt="" />
                 <div class="photo-scanlines" aria-hidden="true"></div>
-                <div class="film-sprockets left" id="sprockets-l" aria-hidden="true"></div>
-                <div class="film-sprockets right" id="sprockets-r" aria-hidden="true"></div>
                 <div class="photo-gallery-nav" id="photo-gallery-nav">
                   <button type="button" id="btn-photo-prev" class="gallery-arrow" aria-label="Previous archival photo">&lsaquo;</button>
                   <span id="photo-index-label" class="gallery-counter">1 / 2</span>
                   <button type="button" id="btn-photo-next" class="gallery-arrow" aria-label="Next archival photo">&rsaquo;</button>
                 </div>
-                <div id="newsreel-caption" class="newsreel-caption"></div>
-              </div>
-              <div class="photo-controls">
-                <button type="button" id="btn-reel-play" class="reel-btn" title="Play archival newsreel">
-                  <svg id="reel-icon-play" viewBox="0 0 20 20" width="14" height="14"><polygon points="5,3 17,10 5,17" fill="currentColor" /></svg>
-                  <svg id="reel-icon-pause" viewBox="0 0 20 20" width="14" height="14" style="display:none"><rect x="4.5" y="3.5" width="4" height="13" fill="currentColor"/><rect x="11.5" y="3.5" width="4" height="13" fill="currentColor"/></svg>
-                </button>
-                <div class="reel-bar" id="reel-bar">
-                  <div class="reel-progress" id="reel-progress"></div>
-                </div>
-                <span class="reel-time" id="reel-time">0:00 / 0:15</span>
               </div>
               <div id="dossier-photo-caption" class="photo-caption"></div>
               <div id="dossier-photo-credit" class="photo-credit"></div>
-              <a id="dossier-film-link" class="film-external-link" href="#" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><polygon points="8,7.2 13.5,10 8,12.8" fill="currentColor"/></svg>
-                <span id="dossier-film-label">Watch Archival Film</span>
-                <span aria-hidden="true">&#8599;</span>
+              <a id="dossier-video-link" class="youtube-link-card" href="#" target="_blank" rel="noopener noreferrer">
+                <span class="yt-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 18" width="22" height="16">
+                    <rect x="0.5" y="0.5" width="23" height="17" rx="4" fill="#c4302b" />
+                    <polygon points="9.5,5 16.5,9 9.5,13" fill="#ffffff" />
+                  </svg>
+                </span>
+                <span class="yt-text">
+                  <span class="yt-eyebrow">Watch Short Video on YouTube</span>
+                  <span class="yt-title" id="dossier-video-title">The Korean War Explained for Kids</span>
+                  <span class="yt-channel" id="dossier-video-channel">History Hoppers &middot; For Kids</span>
+                </span>
+                <span class="yt-ext" aria-hidden="true">&#8599;</span>
               </a>
             </div>
           </div>
@@ -3517,7 +3513,7 @@ window.KW_DATA = {
       startDate: "25 JUN 1950", endDate: "28 JUN 1950",
       phases: ["jun1950"], side: "comm", major: true, layout: "parchment-left",
       streamer: "UN DEFENSIVE 1950",
-      lon: 126.978, lat: 37.566, cardPos: [400, 260],
+      lon: 126.978, lat: 37.566, cardPos: [400, 250],
       gallery: ["kw03", "gen_seoul"],
       video: "historyHoppers",
       photoCaption: "Soldiers rushed to stop powerful North Korean tanks rolling south toward Seoul in June 1950.",
@@ -3548,7 +3544,7 @@ window.KW_DATA = {
       dateLabel: "5 Jul 1950",
       startDate: "05 JUL 1950", endDate: "05 JUL 1950",
       phases: ["jun1950"], side: "un", major: false, layout: "photo-left",
-      lon: 127.07, lat: 37.15, cardPos: [878, 360],
+      lon: 127.07, lat: 37.15, cardPos: [880, 360],
       gallery: ["kw04"],
       video: "battleOsan",
       photoCaption: "A U.S. Army bazooka team near Osan during the very first American ground battle of the war.",
@@ -3643,7 +3639,7 @@ window.KW_DATA = {
       startDate: "15 SEP 1950", endDate: "19 SEP 1950",
       phases: ["sep1950"], side: "un", major: true, layout: "photo-left",
       streamer: "UN OFFENSIVE 1950",
-      lon: 126.705, lat: 37.456, cardPos: [380, 366],
+      lon: 126.705, lat: 37.456, cardPos: [380, 378],
       gallery: ["kw07", "gen_inchon"],
       video: "battleInchon",
       photoCaption: "U.S. Marines carrying ladders on landing boats right before climbing Inchon’s harbor walls.",
@@ -3674,7 +3670,7 @@ window.KW_DATA = {
       dateLabel: "22–28 Sep 1950",
       startDate: "22 SEP 1950", endDate: "28 SEP 1950",
       phases: ["sep1950"], side: "un", major: false, layout: "parchment-left",
-      lon: 126.978, lat: 37.566, cardPos: [430, 198],
+      lon: 126.978, lat: 37.566, cardPos: [440, 190],
       gallery: ["kw08", "gen_seoul"],
       video: "inchonLandings",
       photoCaption: "UN troops fighting behind sandbags in the streets of Seoul during the September 1950 battle.",
@@ -3706,7 +3702,7 @@ window.KW_DATA = {
       startDate: "07 OCT 1950", endDate: "25 OCT 1950",
       phases: ["nov1950"], side: "un", major: false, layout: "parchment-left",
       streamer: "UN OFFENSIVE 1950",
-      lon: 125.762, lat: 39.039, cardPos: [380, 344],
+      lon: 125.762, lat: 39.039, cardPos: [376, 358],
       gallery: ["kw09"],
       video: "sixtySec",
       photoCaption: "U.S. 1st Cavalry soldiers moving through North Korea’s capital city, Pyongyang, in October 1950.",
@@ -3737,7 +3733,7 @@ window.KW_DATA = {
       dateLabel: "Oct 1950",
       startDate: "10 OCT 1950", endDate: "28 OCT 1950",
       phases: ["nov1950"], side: "un", major: false, layout: "photo-left",
-      lon: 127.44, lat: 39.15, cardPos: [906, 318],
+      lon: 127.44, lat: 39.15, cardPos: [906, 342],
       gallery: ["kw22"],
       video: "simpleHistory",
       photoCaption: "The huge battleship USS Missouri helped shell enemy targets along Korea’s east coast.",
@@ -3800,7 +3796,7 @@ window.KW_DATA = {
       startDate: "27 NOV 1950", endDate: "13 DEC 1950",
       phases: ["nov1950"], side: "comm", major: true, layout: "photo-left",
       streamer: "CCF INTERVENTION 1950–51",
-      lon: 127.20, lat: 40.50, cardPos: [894, 186],
+      lon: 127.20, lat: 40.50, cardPos: [894, 174],
       gallery: ["kw10", "gen_chosin"],
       video: "causesChina",
       photoCaption: "A steel bridge dropped by parachute helped Marines cross a giant cliff gap in December 1950.",
@@ -3897,7 +3893,7 @@ window.KW_DATA = {
       startDate: "07 MAR 1951", endDate: "11 APR 1951",
       phases: ["1951"], side: "un", major: true, layout: "parchment-left",
       streamer: "1ST UN COUNTEROFFENSIVE",
-      lon: 127.73, lat: 37.88, cardPos: [918, 200],
+      lon: 127.73, lat: 37.88, cardPos: [890, 194],
       gallery: ["kw23"],
       video: "simpleHistory",
       photoCaption: "President Harry S. Truman and Gen. Douglas MacArthur meeting to discuss the Korean War.",
@@ -3929,7 +3925,7 @@ window.KW_DATA = {
       startDate: "22 APR 1951", endDate: "25 APR 1951",
       phases: ["1951"], side: "un", major: true, layout: "photo-left",
       streamer: "CCF SPRING OFFENSIVE 1951",
-      lon: 126.92, lat: 37.96, cardPos: [386, 224],
+      lon: 126.92, lat: 37.96, cardPos: [378, 224],
       gallery: ["kw14"],
       video: "threeMin",
       photoCaption: "A U.S. tank moving up beside Australian soldiers defending the Kapyong valley, April 1951.",
@@ -3960,7 +3956,7 @@ window.KW_DATA = {
       dateLabel: "May 1951",
       startDate: "16 MAY 1951", endDate: "22 MAY 1951",
       phases: ["1951"], side: "un", major: false, layout: "parchment-left",
-      lon: 128.05, lat: 38.05, cardPos: [924, 434],
+      lon: 128.05, lat: 38.05, cardPos: [886, 496],
       gallery: ["kw24"],
       video: "simpleHistory",
       photoCaption: "Big mobile U.S. cannons firing in support of UN troops north of Seoul, May 1951.",
@@ -3991,7 +3987,7 @@ window.KW_DATA = {
       dateLabel: "Jul–Oct 1951",
       startDate: "10 JUL 1951", endDate: "25 OCT 1951",
       phases: ["1951", "1952"], side: "diplomacy", major: false, layout: "parchment-left",
-      lon: 126.678, lat: 37.956, cardPos: [380, 444],
+      lon: 126.678, lat: 37.956, cardPos: [378, 434],
       gallery: ["kw16"],
       video: "whyDivided",
       photoCaption: "UN Admiral John C. Daniel talking with news reporters outside the peace-talk zone at Panmunjom.",
@@ -4023,7 +4019,7 @@ window.KW_DATA = {
       startDate: "18 AUG 1951", endDate: "15 OCT 1951",
       phases: ["1951"], side: "un", major: true, layout: "photo-left",
       streamer: "UN SUMMER-FALL 1951",
-      lon: 128.00, lat: 38.30, cardPos: [922, 316],
+      lon: 128.00, lat: 38.30, cardPos: [1050, 346],
       gallery: ["kw15"],
       video: "koreanBrief",
       photoCaption: "Rocky, tree-bare mountaintops during the exhausting autumn 1951 fight for Heartbreak Ridge.",
@@ -4057,7 +4053,7 @@ window.KW_DATA = {
       startDate: "01 NOV 1951", endDate: "31 DEC 1952",
       phases: ["1952"], side: "un", major: true, layout: "photo-left",
       streamer: "KOREA AIR CAMPAIGN",
-      lon: 124.85, lat: 40.15, cardPos: [380, 198],
+      lon: 124.85, lat: 40.15, cardPos: [368, 134],
       gallery: ["kw25"],
       video: "airCampaign",
       photoCaption: "U.S. F-86 Sabre jet fighters flying high over northwest Korea—the first big jet-vs-jet air war in history.",
@@ -4088,7 +4084,7 @@ window.KW_DATA = {
       dateLabel: "May–Jun 1952",
       startDate: "07 MAY 1952", endDate: "10 JUN 1952",
       phases: ["1952"], side: "diplomacy", major: false, layout: "parchment-left",
-      lon: 128.62, lat: 34.88, cardPos: [924, 526],
+      lon: 128.62, lat: 34.88, cardPos: [924, 514],
       gallery: ["kw18"],
       video: "koreanBrief",
       photoCaption: "Prisoner-of-war camp compounds in southern Korea holding thousands of captured soldiers in 1952.",
@@ -4119,7 +4115,7 @@ window.KW_DATA = {
       dateLabel: "Oct–Nov 1952",
       startDate: "06 OCT 1952", endDate: "25 NOV 1952",
       phases: ["1952"], side: "comm", major: false, layout: "photo-left",
-      lon: 127.32, lat: 38.34, cardPos: [924, 338],
+      lon: 127.32, lat: 38.34, cardPos: [934, 326],
       gallery: ["kw17"],
       video: "threeMin",
       photoCaption: "Muddy trenches and hills during the fierce autumn 1952 battle for Triangle Hill.",
@@ -4150,7 +4146,7 @@ window.KW_DATA = {
       dateLabel: "1952–1953",
       startDate: "26 JUN 1952", endDate: "29 MAY 1953",
       phases: ["1952", "1953"], side: "un", major: false, layout: "parchment-left",
-      lon: 126.98, lat: 38.22, cardPos: [380, 326],
+      lon: 126.98, lat: 38.22, cardPos: [438, 286],
       gallery: ["kw26"],
       video: "simpleHistory",
       photoCaption: "An armored carrier bringing supplies to UN troops guarding bare western hilltops in 1952.",
@@ -4183,7 +4179,7 @@ window.KW_DATA = {
       dateLabel: "Apr–Sep 1953",
       startDate: "20 APR 1953", endDate: "06 SEP 1953",
       phases: ["1953"], side: "diplomacy", major: false, layout: "parchment-left",
-      lon: 126.78, lat: 37.86, cardPos: [380, 444],
+      lon: 126.78, lat: 37.86, cardPos: [382, 444],
       gallery: ["kw27"],
       video: "koreanBrief",
       photoCaption: "An Australian commander smiling warmly as a freed prisoner steps back to safety in 1953.",
@@ -4215,7 +4211,7 @@ window.KW_DATA = {
       startDate: "16 APR 1953", endDate: "20 JUL 1953",
       phases: ["1953"], side: "comm", major: true, layout: "photo-left",
       streamer: "KOREA SUMMER 1953",
-      lon: 127.46, lat: 38.43, cardPos: [918, 294],
+      lon: 127.46, lat: 38.43, cardPos: [924, 294],
       gallery: ["kw19"],
       video: "sixtySec",
       photoCaption: "U.S. soldiers climbing trench slopes during the final battles of summer 1953.",
@@ -4247,7 +4243,7 @@ window.KW_DATA = {
       startDate: "27 JUL 1953", endDate: "27 JUL 1953",
       phases: ["1953", "postwar"], side: "diplomacy", major: true, layout: "parchment-left",
       streamer: "ARMISTICE · 27 JUL 1953",
-      lon: 126.678, lat: 37.956, cardPos: [380, 198],
+      lon: 126.678, lat: 37.956, cardPos: [378, 134],
       gallery: ["kw20", "gen_armistice"],
       video: "whyDivided",
       photoCaption: "Generals signing the Korean Armistice Agreement inside the truce hall on July 27, 1953.",
@@ -4466,9 +4462,9 @@ window.KW_DATA = {
     const defs = el("defs", {}, svg);
 
     const og = el("radialGradient", { id: "ocean-grad", cx: "53%", cy: "48%", r: "65%" }, defs);
-    el("stop", { offset: "0%", "stop-color": "#2f4652" }, og);
-    el("stop", { offset: "62%", "stop-color": "#1e2e37" }, og);
-    el("stop", { offset: "100%", "stop-color": "#131e24" }, og);
+    el("stop", { offset: "0%", "stop-color": "#5d8ba3" }, og);
+    el("stop", { offset: "60%", "stop-color": "#3d657a" }, og);
+    el("stop", { offset: "100%", "stop-color": "#2a495a" }, og);
 
     const mg = el("radialGradient", { id: "medal-gold", cx: "36%", cy: "30%", r: "70%" }, defs);
     el("stop", { offset: "0%", "stop-color": "#ffebb0" }, mg);
@@ -4488,7 +4484,7 @@ window.KW_DATA = {
 
     el("rect", { x: 0, y: 0, width: VW, height: VH, fill: "url(#ocean-grad)" }, svg);
 
-    const grat = el("g", { opacity: "0.22" }, svg);
+    const grat = el("g", { opacity: "0.32" }, svg);
     for (let lon = 120; lon <= 136; lon += 2) {
       const [x1, y1] = pMain(lon, 45);
       const [x2, y2] = pMain(lon, 31);
@@ -4501,15 +4497,15 @@ window.KW_DATA = {
     }
 
     const land = el("g", { class: "surrounding-land" }, svg);
-    const landAttrs = { fill: "#464b35", stroke: "rgba(231,216,168,0.28)", "stroke-width": "0.9" };
+    const landAttrs = { fill: "#7d8360", stroke: "rgba(244,234,200,0.48)", "stroke-width": "1.05" };
     el("path", { d: GEO.main.paths.china, ...landAttrs }, land);
-    el("path", { d: GEO.main.paths.russia, ...landAttrs, fill: "#3e4231" }, land);
-    el("path", { d: GEO.main.paths.japan, ...landAttrs, fill: "#4b4f3a" }, land);
+    el("path", { d: GEO.main.paths.russia, ...landAttrs, fill: "#717756" }, land);
+    el("path", { d: GEO.main.paths.japan, ...landAttrs, fill: "#858b67" }, land);
 
     el("path", { d: GEO.main.paths.north_korea, fill: "#0e161a", transform: "translate(2,3)", opacity: "0.55" }, svg);
     el("path", { d: GEO.main.paths.south_korea, fill: "#0e161a", transform: "translate(2,3)", opacity: "0.55" }, svg);
-    el("path", { d: GEO.main.paths.north_korea, fill: "#5a5d42" }, svg);
-    el("path", { d: GEO.main.paths.south_korea, fill: "#5a5d42" }, svg);
+    el("path", { d: GEO.main.paths.north_korea, fill: "#8d936c" }, svg);
+    el("path", { d: GEO.main.paths.south_korea, fill: "#8d936c" }, svg);
 
     mapGroups.territory = el("g", { "clip-path": "url(#korea-clip)", class: "territory-layer" }, svg);
 
@@ -4518,7 +4514,7 @@ window.KW_DATA = {
     const [cx, cy] = pMain(127.20, 40.50);
     el("ellipse", { cx, cy, rx: 3.5, ry: 7.5, transform: `rotate(18 ${cx} ${cy})`, fill: "rgba(130,185,205,0.5)", stroke: "rgba(220,235,240,0.4)", "stroke-width": "0.6" }, rivers);
 
-    const coast = el("g", { fill: "none", stroke: "rgba(231,216,168,0.52)", "stroke-width": "0.95" }, svg);
+    const coast = el("g", { fill: "none", stroke: "rgba(255,247,222,0.78)", "stroke-width": "1.15" }, svg);
     el("path", { d: GEO.main.paths.north_korea }, coast);
     el("path", { d: GEO.main.paths.south_korea }, coast);
 
@@ -4560,11 +4556,11 @@ window.KW_DATA = {
 
     el("rect", { x: 0, y: 0, width: VW, height: VH, filter: "url(#paper-grain)", opacity: "0.38", "pointer-events": "none" }, svg);
     const fl = el("linearGradient", { id: "edge-fade-l", x1: "0%", y1: "0%", x2: "100%", y2: "0%" }, defs);
-    el("stop", { offset: "0%", "stop-color": "#131e24", "stop-opacity": "0.96" }, fl);
-    el("stop", { offset: "100%", "stop-color": "#131e24", "stop-opacity": "0" }, fl);
+    el("stop", { offset: "0%", "stop-color": "#2a495a", "stop-opacity": "0.85" }, fl);
+    el("stop", { offset: "100%", "stop-color": "#2a495a", "stop-opacity": "0" }, fl);
     const fr = el("linearGradient", { id: "edge-fade-r", x1: "100%", y1: "0%", x2: "0%", y2: "0%" }, defs);
-    el("stop", { offset: "0%", "stop-color": "#131e24", "stop-opacity": "0.96" }, fr);
-    el("stop", { offset: "100%", "stop-color": "#131e24", "stop-opacity": "0" }, fr);
+    el("stop", { offset: "0%", "stop-color": "#2a495a", "stop-opacity": "0.85" }, fr);
+    el("stop", { offset: "100%", "stop-color": "#2a495a", "stop-opacity": "0" }, fr);
     el("rect", { x: 0, y: 0, width: 120, height: VH, fill: "url(#edge-fade-l)", "pointer-events": "none" }, svg);
     el("rect", { x: VW - 120, y: 0, width: 120, height: VH, fill: "url(#edge-fade-r)", "pointer-events": "none" }, svg);
   }
@@ -4596,8 +4592,8 @@ window.KW_DATA = {
     const tg = mapGroups.territory;
     tg.innerHTML = "";
     const baseAlpha = phase.baseOpacity !== undefined ? phase.baseOpacity : 0.92;
-    phase.commPolys.forEach((ring) => el("path", { d: polyToD(ring, pMain), fill: "#8f1c20", opacity: baseAlpha }, tg));
-    phase.unPolys.forEach((ring) => el("path", { d: polyToD(ring, pMain), fill: "#2f4c5c", opacity: baseAlpha }, tg));
+    phase.commPolys.forEach((ring) => el("path", { d: polyToD(ring, pMain), fill: "#be3137", opacity: baseAlpha }, tg));
+    phase.unPolys.forEach((ring) => el("path", { d: polyToD(ring, pMain), fill: "#3b7ea1", opacity: baseAlpha }, tg));
 
     const fg = mapGroups.frontline;
     fg.innerHTML = "";
@@ -4655,9 +4651,34 @@ window.KW_DATA = {
     const events = DATA.events.filter((e) => e.phases.includes(phase.id));
     const isNarrow = tf.w < 780;
 
-    events.forEach((ev, idx) => {
+    // Compute pin positions and gently separate any dots closer than 22px
+    const pinPts = events.map((ev) => {
       const [msx, msy] = pMain(ev.lon, ev.lat);
       const [mx, my] = svgToOverlayPx(msx, msy, tf);
+      return { x: mx, y: my };
+    });
+    for (let iter = 0; iter < 12; iter++) {
+      for (let i = 0; i < pinPts.length; i++) {
+        for (let j = i + 1; j < pinPts.length; j++) {
+          const dxp = pinPts[j].x - pinPts[i].x;
+          const dyp = pinPts[j].y - pinPts[i].y;
+          const dist = Math.hypot(dxp, dyp);
+          const minDist = 23;
+          if (dist < minDist) {
+            const ang = dist < 0.5 ? (i * 1.7 + j * 0.9) : Math.atan2(dyp, dxp);
+            const push = (minDist - dist) * 0.52;
+            pinPts[i].x -= Math.cos(ang) * push;
+            pinPts[i].y -= Math.sin(ang) * push;
+            pinPts[j].x += Math.cos(ang) * push;
+            pinPts[j].y += Math.sin(ang) * push;
+          }
+        }
+      }
+    }
+
+    events.forEach((ev, idx) => {
+      const mx = pinPts[idx].x;
+      const my = pinPts[idx].y;
 
       let [csx, csy] = ev.cardPos;
       if (isNarrow) {
@@ -4973,16 +4994,16 @@ window.KW_DATA = {
     el("path", { d: GEO.inset.paths.north_korea }, clip);
     el("path", { d: GEO.inset.paths.south_korea }, clip);
 
-    el("rect", { x: 0, y: 0, width: I_VW, height: I_VH, fill: "#1d2c34" }, svg);
-    el("path", { d: GEO.inset.paths.china, fill: "#3e4231", stroke: "rgba(231,216,168,0.22)", "stroke-width": "0.6" }, svg);
-    el("path", { d: GEO.inset.paths.russia, fill: "#393d2d", stroke: "rgba(231,216,168,0.2)", "stroke-width": "0.6" }, svg);
-    el("path", { d: GEO.inset.paths.japan, fill: "#434734", stroke: "rgba(231,216,168,0.22)", "stroke-width": "0.6" }, svg);
+    el("rect", { x: 0, y: 0, width: I_VW, height: I_VH, fill: "#33586b" }, svg);
+    el("path", { d: GEO.inset.paths.china, fill: "#7a805d", stroke: "rgba(244,234,200,0.4)", "stroke-width": "0.6" }, svg);
+    el("path", { d: GEO.inset.paths.russia, fill: "#707655", stroke: "rgba(244,234,200,0.38)", "stroke-width": "0.6" }, svg);
+    el("path", { d: GEO.inset.paths.japan, fill: "#828864", stroke: "rgba(244,234,200,0.4)", "stroke-width": "0.6" }, svg);
 
     const tg = el("g", { "clip-path": "url(#inset-korea-clip)" }, svg);
     el("path", { d: GEO.inset.paths.north_korea, fill: "#5a5d42" }, tg);
     el("path", { d: GEO.inset.paths.south_korea, fill: "#5a5d42" }, tg);
-    phase.commPolys.forEach((r) => el("path", { d: polyToD(r, pInset), fill: "#8f1c20", opacity: phase.dimLegend ? 0.5 : 0.88 }, tg));
-    phase.unPolys.forEach((r) => el("path", { d: polyToD(r, pInset), fill: "#2f4c5c", opacity: phase.dimLegend ? 0.5 : 0.88 }, tg));
+    phase.commPolys.forEach((r) => el("path", { d: polyToD(r, pInset), fill: "#be3137", opacity: phase.dimLegend ? 0.55 : 0.9 }, tg));
+    phase.unPolys.forEach((r) => el("path", { d: polyToD(r, pInset), fill: "#3b7ea1", opacity: phase.dimLegend ? 0.55 : 0.9 }, tg));
 
     el("path", { d: GEO.inset.paths.north_korea, fill: "none", stroke: "rgba(231,216,168,0.5)", "stroke-width": "0.8" }, svg);
     el("path", { d: GEO.inset.paths.south_korea, fill: "none", stroke: "rgba(231,216,168,0.5)", "stroke-width": "0.8" }, svg);

@@ -96,9 +96,9 @@
     const defs = el("defs", {}, svg);
 
     const og = el("radialGradient", { id: "ocean-grad", cx: "53%", cy: "48%", r: "65%" }, defs);
-    el("stop", { offset: "0%", "stop-color": "#2f4652" }, og);
-    el("stop", { offset: "62%", "stop-color": "#1e2e37" }, og);
-    el("stop", { offset: "100%", "stop-color": "#131e24" }, og);
+    el("stop", { offset: "0%", "stop-color": "#5d8ba3" }, og);
+    el("stop", { offset: "60%", "stop-color": "#3d657a" }, og);
+    el("stop", { offset: "100%", "stop-color": "#2a495a" }, og);
 
     const mg = el("radialGradient", { id: "medal-gold", cx: "36%", cy: "30%", r: "70%" }, defs);
     el("stop", { offset: "0%", "stop-color": "#ffebb0" }, mg);
@@ -118,7 +118,7 @@
 
     el("rect", { x: 0, y: 0, width: VW, height: VH, fill: "url(#ocean-grad)" }, svg);
 
-    const grat = el("g", { opacity: "0.22" }, svg);
+    const grat = el("g", { opacity: "0.32" }, svg);
     for (let lon = 120; lon <= 136; lon += 2) {
       const [x1, y1] = pMain(lon, 45);
       const [x2, y2] = pMain(lon, 31);
@@ -131,15 +131,15 @@
     }
 
     const land = el("g", { class: "surrounding-land" }, svg);
-    const landAttrs = { fill: "#464b35", stroke: "rgba(231,216,168,0.28)", "stroke-width": "0.9" };
+    const landAttrs = { fill: "#7d8360", stroke: "rgba(244,234,200,0.48)", "stroke-width": "1.05" };
     el("path", { d: GEO.main.paths.china, ...landAttrs }, land);
-    el("path", { d: GEO.main.paths.russia, ...landAttrs, fill: "#3e4231" }, land);
-    el("path", { d: GEO.main.paths.japan, ...landAttrs, fill: "#4b4f3a" }, land);
+    el("path", { d: GEO.main.paths.russia, ...landAttrs, fill: "#717756" }, land);
+    el("path", { d: GEO.main.paths.japan, ...landAttrs, fill: "#858b67" }, land);
 
     el("path", { d: GEO.main.paths.north_korea, fill: "#0e161a", transform: "translate(2,3)", opacity: "0.55" }, svg);
     el("path", { d: GEO.main.paths.south_korea, fill: "#0e161a", transform: "translate(2,3)", opacity: "0.55" }, svg);
-    el("path", { d: GEO.main.paths.north_korea, fill: "#5a5d42" }, svg);
-    el("path", { d: GEO.main.paths.south_korea, fill: "#5a5d42" }, svg);
+    el("path", { d: GEO.main.paths.north_korea, fill: "#8d936c" }, svg);
+    el("path", { d: GEO.main.paths.south_korea, fill: "#8d936c" }, svg);
 
     mapGroups.territory = el("g", { "clip-path": "url(#korea-clip)", class: "territory-layer" }, svg);
 
@@ -148,7 +148,7 @@
     const [cx, cy] = pMain(127.20, 40.50);
     el("ellipse", { cx, cy, rx: 3.5, ry: 7.5, transform: `rotate(18 ${cx} ${cy})`, fill: "rgba(130,185,205,0.5)", stroke: "rgba(220,235,240,0.4)", "stroke-width": "0.6" }, rivers);
 
-    const coast = el("g", { fill: "none", stroke: "rgba(231,216,168,0.52)", "stroke-width": "0.95" }, svg);
+    const coast = el("g", { fill: "none", stroke: "rgba(255,247,222,0.78)", "stroke-width": "1.15" }, svg);
     el("path", { d: GEO.main.paths.north_korea }, coast);
     el("path", { d: GEO.main.paths.south_korea }, coast);
 
@@ -190,11 +190,11 @@
 
     el("rect", { x: 0, y: 0, width: VW, height: VH, filter: "url(#paper-grain)", opacity: "0.38", "pointer-events": "none" }, svg);
     const fl = el("linearGradient", { id: "edge-fade-l", x1: "0%", y1: "0%", x2: "100%", y2: "0%" }, defs);
-    el("stop", { offset: "0%", "stop-color": "#131e24", "stop-opacity": "0.96" }, fl);
-    el("stop", { offset: "100%", "stop-color": "#131e24", "stop-opacity": "0" }, fl);
+    el("stop", { offset: "0%", "stop-color": "#2a495a", "stop-opacity": "0.85" }, fl);
+    el("stop", { offset: "100%", "stop-color": "#2a495a", "stop-opacity": "0" }, fl);
     const fr = el("linearGradient", { id: "edge-fade-r", x1: "100%", y1: "0%", x2: "0%", y2: "0%" }, defs);
-    el("stop", { offset: "0%", "stop-color": "#131e24", "stop-opacity": "0.96" }, fr);
-    el("stop", { offset: "100%", "stop-color": "#131e24", "stop-opacity": "0" }, fr);
+    el("stop", { offset: "0%", "stop-color": "#2a495a", "stop-opacity": "0.85" }, fr);
+    el("stop", { offset: "100%", "stop-color": "#2a495a", "stop-opacity": "0" }, fr);
     el("rect", { x: 0, y: 0, width: 120, height: VH, fill: "url(#edge-fade-l)", "pointer-events": "none" }, svg);
     el("rect", { x: VW - 120, y: 0, width: 120, height: VH, fill: "url(#edge-fade-r)", "pointer-events": "none" }, svg);
   }
@@ -226,8 +226,8 @@
     const tg = mapGroups.territory;
     tg.innerHTML = "";
     const baseAlpha = phase.baseOpacity !== undefined ? phase.baseOpacity : 0.92;
-    phase.commPolys.forEach((ring) => el("path", { d: polyToD(ring, pMain), fill: "#8f1c20", opacity: baseAlpha }, tg));
-    phase.unPolys.forEach((ring) => el("path", { d: polyToD(ring, pMain), fill: "#2f4c5c", opacity: baseAlpha }, tg));
+    phase.commPolys.forEach((ring) => el("path", { d: polyToD(ring, pMain), fill: "#be3137", opacity: baseAlpha }, tg));
+    phase.unPolys.forEach((ring) => el("path", { d: polyToD(ring, pMain), fill: "#3b7ea1", opacity: baseAlpha }, tg));
 
     const fg = mapGroups.frontline;
     fg.innerHTML = "";
@@ -285,9 +285,34 @@
     const events = DATA.events.filter((e) => e.phases.includes(phase.id));
     const isNarrow = tf.w < 780;
 
-    events.forEach((ev, idx) => {
+    // Compute pin positions and gently separate any dots closer than 22px
+    const pinPts = events.map((ev) => {
       const [msx, msy] = pMain(ev.lon, ev.lat);
       const [mx, my] = svgToOverlayPx(msx, msy, tf);
+      return { x: mx, y: my };
+    });
+    for (let iter = 0; iter < 12; iter++) {
+      for (let i = 0; i < pinPts.length; i++) {
+        for (let j = i + 1; j < pinPts.length; j++) {
+          const dxp = pinPts[j].x - pinPts[i].x;
+          const dyp = pinPts[j].y - pinPts[i].y;
+          const dist = Math.hypot(dxp, dyp);
+          const minDist = 23;
+          if (dist < minDist) {
+            const ang = dist < 0.5 ? (i * 1.7 + j * 0.9) : Math.atan2(dyp, dxp);
+            const push = (minDist - dist) * 0.52;
+            pinPts[i].x -= Math.cos(ang) * push;
+            pinPts[i].y -= Math.sin(ang) * push;
+            pinPts[j].x += Math.cos(ang) * push;
+            pinPts[j].y += Math.sin(ang) * push;
+          }
+        }
+      }
+    }
+
+    events.forEach((ev, idx) => {
+      const mx = pinPts[idx].x;
+      const my = pinPts[idx].y;
 
       let [csx, csy] = ev.cardPos;
       if (isNarrow) {
@@ -603,16 +628,16 @@
     el("path", { d: GEO.inset.paths.north_korea }, clip);
     el("path", { d: GEO.inset.paths.south_korea }, clip);
 
-    el("rect", { x: 0, y: 0, width: I_VW, height: I_VH, fill: "#1d2c34" }, svg);
-    el("path", { d: GEO.inset.paths.china, fill: "#3e4231", stroke: "rgba(231,216,168,0.22)", "stroke-width": "0.6" }, svg);
-    el("path", { d: GEO.inset.paths.russia, fill: "#393d2d", stroke: "rgba(231,216,168,0.2)", "stroke-width": "0.6" }, svg);
-    el("path", { d: GEO.inset.paths.japan, fill: "#434734", stroke: "rgba(231,216,168,0.22)", "stroke-width": "0.6" }, svg);
+    el("rect", { x: 0, y: 0, width: I_VW, height: I_VH, fill: "#33586b" }, svg);
+    el("path", { d: GEO.inset.paths.china, fill: "#7a805d", stroke: "rgba(244,234,200,0.4)", "stroke-width": "0.6" }, svg);
+    el("path", { d: GEO.inset.paths.russia, fill: "#707655", stroke: "rgba(244,234,200,0.38)", "stroke-width": "0.6" }, svg);
+    el("path", { d: GEO.inset.paths.japan, fill: "#828864", stroke: "rgba(244,234,200,0.4)", "stroke-width": "0.6" }, svg);
 
     const tg = el("g", { "clip-path": "url(#inset-korea-clip)" }, svg);
     el("path", { d: GEO.inset.paths.north_korea, fill: "#5a5d42" }, tg);
     el("path", { d: GEO.inset.paths.south_korea, fill: "#5a5d42" }, tg);
-    phase.commPolys.forEach((r) => el("path", { d: polyToD(r, pInset), fill: "#8f1c20", opacity: phase.dimLegend ? 0.5 : 0.88 }, tg));
-    phase.unPolys.forEach((r) => el("path", { d: polyToD(r, pInset), fill: "#2f4c5c", opacity: phase.dimLegend ? 0.5 : 0.88 }, tg));
+    phase.commPolys.forEach((r) => el("path", { d: polyToD(r, pInset), fill: "#be3137", opacity: phase.dimLegend ? 0.55 : 0.9 }, tg));
+    phase.unPolys.forEach((r) => el("path", { d: polyToD(r, pInset), fill: "#3b7ea1", opacity: phase.dimLegend ? 0.55 : 0.9 }, tg));
 
     el("path", { d: GEO.inset.paths.north_korea, fill: "none", stroke: "rgba(231,216,168,0.5)", "stroke-width": "0.8" }, svg);
     el("path", { d: GEO.inset.paths.south_korea, fill: "none", stroke: "rgba(231,216,168,0.5)", "stroke-width": "0.8" }, svg);

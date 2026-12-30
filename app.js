@@ -22,7 +22,7 @@
 
   const state = {
     view: "map",
-    phaseId: "sep1950",
+    phaseId: "prewar",
     showArrows: true,
     activeEventId: null,
     photoIdx: 0,
@@ -261,7 +261,7 @@
   }
 
   function getPhase(id) {
-    return DATA.phases.find((p) => p.id === id) || DATA.phases[2];
+    return DATA.phases.find((p) => p.id === id) || DATA.phases[0];
   }
 
   function renderMapPhase() {
@@ -800,6 +800,8 @@
     });
     document.getElementById("btn-start-over").addEventListener("click", () => {
       hideAllModals();
+      setView("map");
+      selectPhase("prewar", false);
       document.body.classList.add("state-splash");
       document.getElementById("app").setAttribute("aria-hidden", "true");
     });

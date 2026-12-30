@@ -72,6 +72,11 @@ window.KW_DATA = {
       title: "Korean War Veterans Memorial Walkthrough",
       channel: "Korean War Veterans Memorial · Tour",
       url: "https://www.youtube.com/watch?v=dcgtN0iiQ6I"
+    },
+    southKoreaKids: {
+      title: "Learn About South Korea for Kids!",
+      channel: "Kids Around The Map · Elementary",
+      url: "https://www.youtube.com/watch?v=vrekjA5qc1I"
     }
   },
 
@@ -343,6 +348,41 @@ window.KW_DATA = {
       frontline: [[126.18,37.76],[126.45,37.82],[126.68,37.95],[126.92,38.12],[127.18,38.28],[127.45,38.34],[127.76,38.30],[128.08,38.36],[128.38,38.62]],
       isDmz: true,
       baseOpacity: 0.44,
+      arrows: []
+    },
+    {
+      id: "today",
+      buttonHtml: "Korea Today",
+      shortLabel: "Korea Today",
+      eyebrow: "KOREA TODAY",
+      legendYear: "TODAY",
+      legendSub: "TWO KOREAS",
+      isTextYear: true,
+      bannerTitle: "Korea Today: Divided by the DMZ",
+      bannerSub: "One peninsula, two very different ways of life separated since 1953",
+      dimLegend: false,
+      chartBg: "chart_1953",
+      chartScrollCol: 53,
+      hasIntroModal: true,
+      intro: {
+        eyebrow: "KOREA TODAY · OVER 70 YEARS LATER",
+        title: "One Peninsula, Two Very Different Countries",
+        paragraphs: [
+          "More than 70 years after the 1953 truce stopped the fighting, Korea is still split in half along the DMZ (Demilitarized Zone). No final peace treaty has ever been signed.",
+          "Click the three cards in this chapter to compare what life is like at the guarded DMZ border, in North Korea, and in South Korea today.",
+          "Even though people on both sides share the same language, food, and long history, their daily lives, freedoms, and opportunities look completely different."
+        ],
+        stats: [
+          { val: "155 mi", lbl: "Guarded DMZ Border" },
+          { val: "26M", lbl: "People in North Korea" },
+          { val: "51M+", lbl: "People in South Korea" }
+        ]
+      },
+      commPolys: [[[120,45],[133,45],[133,38.64],[128.38,38.62],[128.08,38.36],[127.76,38.30],[127.45,38.34],[127.18,38.28],[126.92,38.12],[126.68,37.95],[126.45,37.82],[126.18,37.76],[120,37.76]]],
+      unPolys: [[[120,37.76],[126.18,37.76],[126.45,37.82],[126.68,37.95],[126.92,38.12],[127.18,38.28],[127.45,38.34],[127.76,38.30],[128.08,38.36],[128.38,38.62],[133,38.64],[133,31],[120,31]]],
+      frontline: [[126.18,37.76],[126.45,37.82],[126.68,37.95],[126.92,38.12],[127.18,38.28],[127.45,38.34],[127.76,38.30],[128.08,38.36],[128.38,38.62]],
+      isDmz: true,
+      baseOpacity: 0.72,
       arrows: []
     }
   ],
@@ -1208,6 +1248,123 @@ window.KW_DATA = {
         { k: "Memorials", v: "Busan · Hawaii · Washington, D.C." }
       ],
       nbQuote: "“Freedom is not free—we remember those who helped strangers far from home.”"
+    },
+
+    /* --- KOREA TODAY (3 EVENTS) --- */
+    {
+      id: "kw28",
+      ref: "STORY 28 · KOREA TODAY",
+      title: "Life at the DMZ: Soldiers Face to Face",
+      shortTitle: "Life at the DMZ",
+      dateLabel: "Today",
+      startDate: "27 JUL 1953", endDate: "TODAY",
+      phases: ["today"], side: "diplomacy", major: true, layout: "photo-left",
+      lon: 126.678, lat: 37.956, cardPos: [396, 408],
+      gallery: ["kw28", "kw28_night"],
+      galleryCaptions: [
+        "At Panmunjom in the Joint Security Area, South Korean and U.S. soldiers stand guard facing North Korean soldiers just feet across the border line.",
+        "Seen from space by NASA astronauts, bright lights fill South Korea while North Korea stays nearly dark—with the DMZ dividing them."
+      ],
+      video: "whyDivided",
+      photoCaption: "At Panmunjom in the Joint Security Area, South Korean and U.S. soldiers stand guard facing North Korean soldiers just feet across the border line.",
+      location: "Panmunjom (JSA) &amp; the DMZ",
+      command: "UN Command &amp; both Koreas",
+      outcome: "Tense border, surprising wildlife refuge",
+      forcesUnLabel: "South Korea &amp; UN Side",
+      forcesCommLabel: "North Korea Side",
+      forcesUn: "South Korean &amp; U.S. soldiers watch carefully from the south side of the blue meeting huts.",
+      forcesComm: "North Korean soldiers guard the north side just steps away behind the concrete border curb.",
+      loggedBy: "DMZ Observers", approvedBy: "UN Command",
+      flags: ["UN", "ROK", "USA", "DPRK"],
+      chartStart: 56.0, chartSpan: 1.85,
+      prose: [
+        "The DMZ (Demilitarized Zone) is a 2.5-mile-wide, 155-mile-long strip of land that still separates North and South Korea today. Because no final peace treaty has been signed, the border is heavily guarded.",
+        "Inside the special meeting spot called Panmunjom, soldiers from both sides stand only a few feet apart across a thin concrete line. Both armies keep watch day and night, while leaders sometimes meet in the blue huts to talk.",
+        "Here is a surprise: because ordinary people cannot enter most of the DMZ, nature took over! Rare red-crowned cranes, deer, and wild animals now live peacefully in the quiet zone between the fences."
+      ],
+      nbFacts: [
+        { k: "Size", v: "155 miles long · 2.5 miles wide" },
+        { k: "Special Spot", v: "Panmunjom blue meeting huts" },
+        { k: "Fun Fact", v: "Safe home for rare cranes &amp; deer!" }
+      ],
+      nbQuote: "“Two sides face each other across a tiny line—just feet apart, yet worlds away.”"
+    },
+    {
+      id: "kw29",
+      ref: "STORY 29 · KOREA TODAY",
+      title: "Life in North Korea Today",
+      shortTitle: "Life in North Korea",
+      dateLabel: "Today",
+      startDate: "1948", endDate: "TODAY",
+      phases: ["today"], side: "comm", major: false, layout: "parchment-left",
+      lon: 125.762, lat: 39.039, cardPos: [386, 174],
+      gallery: ["kw28_pyongyang", "kw28_street", "kw28_night"],
+      galleryCaptions: [
+        "Pyongyang, North Korea's capital city, shows tall apartment towers along the Taedong River and the huge pyramid-shaped Ryugyong Hotel.",
+        "Even on wide modern streets in Pyongyang, there are very few private cars compared with major cities in South Korea.",
+        "In this NASA photo from the International Space Station, most of North Korea looks dark at night because electricity is limited."
+      ],
+      video: "learnBrightNK",
+      photoCaption: "Pyongyang, North Korea's capital city, shows tall apartment towers along the Taedong River and the huge pyramid-shaped Ryugyong Hotel.",
+      location: "Pyongyang &amp; North Korea",
+      command: "Ruled by Kim Jong-un",
+      outcome: "Strict rules &amp; daily hardships",
+      forcesUnLabel: "Freedoms Missing",
+      forcesCommLabel: "Daily Life &amp; Hardships",
+      forcesUn: "People cannot vote freely, travel abroad, watch outside TV, or browse the open internet.",
+      forcesComm: "Many families face power outages, fewer foods &amp; medicines, and strict government rules.",
+      loggedBy: "World Geog. Notes", approvedBy: "Classroom Archive",
+      flags: ["DPRK"],
+      chartStart: 56.0, chartSpan: 1.85,
+      prose: [
+        "About 26 million people live in North Korea. One family has ruled the country strictly since 1948—today led by Kim Jong-un. Citizens cannot vote for different leaders or freely share opinions about the government.",
+        "Life can be very hard for many families, especially outside the capital city of Pyongyang. Electricity often goes out at night, healthy food and medicines can be scarce, and most people do not own a car or have open internet.",
+        "Still, North Korean kids go to school, play soccer, learn music, and love their families—just like kids everywhere. Their lessons strongly teach them to admire and obey their country's leaders."
+      ],
+      nbFacts: [
+        { k: "People", v: "About 26 million citizens" },
+        { k: "Hardships", v: "Less power, food &amp; no open web" },
+        { k: "Capital", v: "Pyongyang (on the Taedong River)" }
+      ],
+      nbQuote: "“From space at night, the shortage of electricity tells a quiet story about daily life.”"
+    },
+    {
+      id: "kw30",
+      ref: "STORY 30 · KOREA TODAY",
+      title: "Life in South Korea Today",
+      shortTitle: "Life in South Korea",
+      dateLabel: "Today",
+      startDate: "1948", endDate: "TODAY",
+      phases: ["today"], side: "un", major: false, layout: "photo-left",
+      lon: 126.978, lat: 37.566, cardPos: [912, 428],
+      gallery: ["kw28_seoul", "kw28_night"],
+      galleryCaptions: [
+        "Seoul, South Korea's capital, glows at night with skyscrapers, busy bridges, and millions of homes along the Han River.",
+        "From space, NASA astronauts see South Korea lit up from coast to coast—showing its strong economy and modern cities."
+      ],
+      video: "southKoreaKids",
+      photoCaption: "Seoul, South Korea's capital, glows at night with skyscrapers, busy bridges, and millions of homes along the Han River.",
+      location: "Seoul &amp; South Korea",
+      command: "Elected President &amp; Democracy",
+      outcome: "Strong economy &amp; everyday freedoms",
+      forcesUnLabel: "Freedoms People Enjoy",
+      forcesCommLabel: "Comparing Both Sides",
+      forcesUn: "Free elections, open internet, free speech, freedom of religion, and travel around the world.",
+      forcesComm: "Same language &amp; heritage as the North—yet very different rights, jobs, and daily choices.",
+      loggedBy: "World Geog. Notes", approvedBy: "Classroom Archive",
+      flags: ["ROK", "USA"],
+      chartStart: 56.0, chartSpan: 1.85,
+      prose: [
+        "After the war ended in 1953, South Korea had to rebuild almost everything from scratch. Today, over 51 million people live in one of the most modern, prosperous democracies on Earth.",
+        "South Koreans enjoy important freedoms: they vote for their leaders, share ideas openly, choose their religion, use high-speed internet, and travel freely to other countries.",
+        "Kids in South Korea love sports, video games, comic books, and K-pop music, and they work hard in school. The country is also famous for building smartphones, cars, ships, and fast bullet trains."
+      ],
+      nbFacts: [
+        { k: "People", v: "Over 51 million citizens" },
+        { k: "Freedoms", v: "Vote, speak freely &amp; travel anywhere" },
+        { k: "Known For", v: "Tech, cars, fast trains &amp; K-pop" }
+      ],
+      nbQuote: "“In one lifetime, South Korea rebuilt from rubble into a bright, free, global leader.”"
     }
   ],
 
@@ -1265,8 +1422,10 @@ window.KW_DATA = {
     cols.push(
       { label: "1954", yearStart: "1954+" },
       { label: "1955", yearStart: null },
-      { label: "1956–70", yearStart: null },
-      { label: "Today", yearStart: null }
+      { label: "1956–90", yearStart: null },
+      { label: "2000s", yearStart: null },
+      { label: "Korea Today", yearStart: "TODAY" },
+      { label: "Now", yearStart: null }
     );
     return cols;
   }

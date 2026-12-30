@@ -627,6 +627,10 @@
     document.getElementById("dossier-approved").textContent = ev.approvedBy;
     document.getElementById("dossier-forces-un").innerHTML = ev.forcesUn || "";
     document.getElementById("dossier-forces-comm").innerHTML = ev.forcesComm || "";
+    const forceUnLbl = document.querySelector(".force-un .force-side-label");
+    const forceCommLbl = document.querySelector(".force-comm .force-side-label");
+    if (forceUnLbl) forceUnLbl.innerHTML = ev.forcesUnLabel || "UN &amp; South Korea";
+    if (forceCommLbl) forceCommLbl.innerHTML = ev.forcesCommLabel || "North Korea &amp; China";
 
     const prose = document.getElementById("dossier-prose");
     prose.innerHTML = ev.prose.map((p) => `<p>${p}</p>`).join("");
@@ -667,7 +671,8 @@
     nav.style.display = gallery.length > 1 ? "flex" : "none";
     document.getElementById("photo-index-label").textContent = `${safeIdx + 1} / ${gallery.length}`;
 
-    document.getElementById("dossier-photo-caption").innerHTML = ev.photoCaption;
+    const cap = (ev.galleryCaptions && ev.galleryCaptions[safeIdx]) || ev.photoCaption;
+    document.getElementById("dossier-photo-caption").innerHTML = cap;
     const cred = imgKey.startsWith("gen_")
       ? "Archival Exhibition Illustration · Korean War Timeline"
       : `Source: ${CREDITS[imgKey] || "U.S. National Archives / Public Domain"}`;
